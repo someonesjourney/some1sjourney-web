@@ -373,7 +373,7 @@ export const enContent: SiteContent = {
       label: "Growth System",
       title: "PTS",
       description:
-        "PTS is the points balance for purchases, trading, and contributions. Existing balances are preserved and new accounts start at zero. The production card price is currently 1,000 PTS; the 500 target is not applied yet. See How It Works for local Coins and reward details.",
+        "PTS is for card purchases, trading and contributions, not gameplay. The current library card price is 1,000 PTS. See How It Works for Coins and reward details.",
       uses: [
         {
           title: "Strengthen Your Identity",
@@ -504,14 +504,14 @@ export const enContent: SiteContent = {
         {
           name: "PTS",
           role:
-            "The points balance used for card purchases, trading, and contributions. Existing balances are preserved; new accounts start at zero. Production currently records a 1,000 PTS card price. The 500 PTS target has not been applied.",
-          status: "Current system — economy updates are not deployed",
+            "Points for card purchases, trading and contributions, not game entry or rewards. The current library card price is 1,000 PTS.",
+          status: "Collecting and trading",
         },
         {
           name: "Coins",
           role:
-            "A closed-loop in-app balance for rewards and selected in-app uses. It has no cash withdrawal or conversion to PTS. The wallet and reward code exists locally; production database integration is not deployed.",
-          status: "Preparing for production",
+            "The in-app currency for play, gifts and rewards. Coins cannot be withdrawn as cash or converted to PTS.",
+          status: "Play and rewards",
         },
         {
           name: "EXP",
@@ -521,17 +521,17 @@ export const enContent: SiteContent = {
         },
       ],
       rewards: {
-        title: "Coins rewards in the local build",
+        title: "How to earn Coins",
         items: [
           "One-time 1,000 Coins welcome reward for an eligible new account.",
           "Journey: 25 Coins per unique station, plus 250 Coins for the first completed journey.",
           "Unique mixed-card discovery: 100 Coins, up to 420 cards in the season.",
           "Daily quests: only D01 is currently configured to award 300 Coins; other quests do not award Coins.",
-          "Arena entry fees and prizes remain disabled in production; the current prize calculation is a simulation.",
+          "Arena: when a game requires Coins, the amount appears before play. Returns depend on the player's answers; XP tracks progression.",
         ],
       },
       note:
-        "These values describe the local implementation; they are not rewards enabled for production accounts. The 500 PTS target card price and 70/30 owner-contributor distribution are not implemented yet.",
+        "Coins, PTS and XP are separate. Package prices are for reference until checkout opens.",
     },
     primaryCta: "enterJourney" as const,
   },
@@ -578,7 +578,7 @@ export const enContent: SiteContent = {
         id: "arena",
         title: "Three Cards Narrative Arena",
         summary:
-          "Solo or group narrative table. A PTS stake is reserved before start, and the return follows the player's answers.",
+          "A solo or group narrative table. Entry uses Coins, the amount is shown before play, and the result determines the return. PTS is not used in gameplay.",
         badge: "Live tables",
       },
       {
