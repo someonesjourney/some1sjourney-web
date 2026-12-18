@@ -258,6 +258,13 @@ export type SiteContent = {
       tribe: { label: string; description: string; memberAlt: string };
     };
     differentiators: { title: string; items: string[] };
+    economy: {
+      title: string;
+      description: string;
+      currencies: Array<{ name: string; role: string; status: string }>;
+      rewards: { title: string; items: string[] };
+      note: string;
+    };
     primaryCta: CtaKey;
   };
   gameHub: {
