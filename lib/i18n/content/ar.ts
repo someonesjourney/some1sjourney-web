@@ -81,6 +81,7 @@ export const arContent: SiteContent = {
     header: [
       { href: "/game-hub", label: "مركز الألعاب", id: "game-hub" },
       { href: "/how-it-works", label: "كيف يعمل" },
+      { href: "/packages", label: "الباقات" },
       { href: "/profile", label: "الهوية" },
       { href: "/#discovery", label: "الاكتشاف" },
       { href: "/#season-one", label: "الموسم الأول" },
@@ -105,6 +106,7 @@ export const arContent: SiteContent = {
         { href: "/path-of-becoming", label: "مسار التكوّن" },
         { href: "/combat", label: "نظام القتال" },
         { href: "/how-it-works", label: "كيف يعمل" },
+        { href: "/packages", label: "باقات PTS وCoins" },
         { href: "/profile", label: "ملف الهوية" },
         { href: "/download", label: "ادخل إلى رحلتك" },
       ],
@@ -185,6 +187,7 @@ export const arContent: SiteContent = {
       "/path-of-becoming",
       "/combat",
       "/how-it-works",
+      "/packages",
       "/download",
       "/profile",
       "/privacy",

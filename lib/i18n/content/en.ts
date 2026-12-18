@@ -81,6 +81,7 @@ export const enContent: SiteContent = {
     header: [
       { href: "/game-hub", label: "Game Hub", id: "game-hub" },
       { href: "/how-it-works", label: "How It Works" },
+      { href: "/packages", label: "Packages" },
       { href: "/profile", label: "Identity" },
       { href: "/#discovery", label: "Discovery" },
       { href: "/#season-one", label: "Season One" },
@@ -105,6 +106,7 @@ export const enContent: SiteContent = {
         { href: "/path-of-becoming", label: "Path of Becoming" },
         { href: "/combat", label: "Combat System" },
         { href: "/how-it-works", label: "How It Works" },
+        { href: "/packages", label: "PTS & Coins Packages" },
         { href: "/profile", label: "Identity Profile" },
         { href: "/download", label: "Enter Your Journey" },
       ],
@@ -185,6 +187,7 @@ export const enContent: SiteContent = {
       "/path-of-becoming",
       "/combat",
       "/how-it-works",
+      "/packages",
       "/download",
       "/profile",
       "/privacy",
