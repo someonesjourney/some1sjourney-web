@@ -578,7 +578,7 @@ export const enContent: SiteContent = {
         id: "arena",
         title: "Three Cards Narrative Arena",
         summary:
-          "Solo or group narrative table — entry Coin entry and rewards are not enabled in production; prize payouts remain in simulation.",
+          "Solo or group narrative table. A PTS stake is reserved before start, and the return follows the player's answers.",
         badge: "Live tables",
       },
       {
