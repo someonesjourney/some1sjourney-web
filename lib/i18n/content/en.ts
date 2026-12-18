@@ -528,7 +528,7 @@ export const enContent: SiteContent = {
           "Unique mixed-card discovery: 100 Coins, up to 420 cards in the season.",
           "Daily quests: only D01 is currently configured to award 300 Coins; other quests do not award Coins.",
           "Arena entry is 200, 400, or 500 Coins depending on card count. Each correct answer adds 10 XP. Net result = return minus entry.",
-          "Perfect scores return 280 Coins for one card, 560 for two, or 700 for three. Solo has no break-even score; two cards break even at 5/6 and three at 8/9.",
+          "One card (entry 200): returns for 0–3 correct are 0, 50, 200 and 300. Two cards (entry 400): 5/6 returns 400 and 6/6 returns 600. Three cards (entry 500): 8/9 returns 500 and 9/9 returns 750.",
           "Combat and Path of Becoming award progression but do not directly pay Coins today.",
         ],
       },
