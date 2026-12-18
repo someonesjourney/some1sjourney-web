@@ -17,10 +17,14 @@ export async function generateMetadata({
 
 export default async function PackagesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ currency?: string }>;
 }) {
   const { locale } = await params;
+  const { currency } = await searchParams;
   if (!isLocale(locale)) notFound();
-  return <PackagesContent locale={locale as Locale} />;
+  const focus = currency === "pts" || currency === "coins" ? currency : null;
+  return <PackagesContent locale={locale as Locale} focus={focus} />;
 }
