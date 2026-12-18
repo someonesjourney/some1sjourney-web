@@ -84,6 +84,36 @@ export function HowItWorksContent({ locale }: { locale: Locale }) {
         </div>
       </ScrollReveal>
 
+      <ScrollReveal delay={0.18}>
+        <section className="mt-16 rounded-2xl border border-[var(--border-gold)] bg-surface/30 p-8">
+          <h2 className="text-xl font-semibold text-foreground">{page.economy.title}</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{page.economy.description}</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {page.economy.currencies.map((currency) => (
+              <article key={currency.name} className="rounded-xl border border-border bg-surface/50 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-base font-semibold text-foreground">{currency.name}</h3>
+                  <span className="text-xs text-gold">{currency.status}</span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{currency.role}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 rounded-xl border border-border bg-surface/50 p-5">
+            <h3 className="text-base font-semibold text-foreground">{page.economy.rewards.title}</h3>
+            <ul className="mt-3 space-y-2">
+              {page.economy.rewards.items.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">{page.economy.note}</p>
+        </section>
+      </ScrollReveal>
+
       <div className="mt-12">
         <CTAButton href={primaryCta.href}>{primaryCta.label}</CTAButton>
       </div>
