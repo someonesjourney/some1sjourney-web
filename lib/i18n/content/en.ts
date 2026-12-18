@@ -527,7 +527,9 @@ export const enContent: SiteContent = {
           "Journey: 25 Coins per unique station, plus 250 Coins for the first completed journey.",
           "Unique mixed-card discovery: 100 Coins, up to 420 cards in the season.",
           "Daily quests: only D01 is currently configured to award 300 Coins; other quests do not award Coins.",
-          "Arena: when a game requires Coins, the amount appears before play. Returns depend on the player's answers; XP tracks progression.",
+          "Arena entry is 200, 400, or 500 Coins depending on card count. Each correct answer adds 10 XP. Net result = return minus entry.",
+          "Perfect scores return 280 Coins for one card, 560 for two, or 700 for three. Solo has no break-even score; two cards break even at 5/6 and three at 8/9.",
+          "Combat and Path of Becoming award progression but do not directly pay Coins today.",
         ],
       },
       note:
