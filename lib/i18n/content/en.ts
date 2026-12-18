@@ -370,7 +370,7 @@ export const enContent: SiteContent = {
       label: "Growth System",
       title: "PTS",
       description:
-        "PTS is a support system for identity growth — not a currency to chase, but a measure of how deeply you engage with the world.",
+        "PTS is the points balance for purchases, trading, and contributions. Existing balances are preserved and new accounts start at zero. The production card price is currently 1,000 PTS; the 500 target is not applied yet. See How It Works for local Coins and reward details.",
       uses: [
         {
           title: "Strengthen Your Identity",
@@ -493,6 +493,43 @@ export const enContent: SiteContent = {
         "Tribe belonging rooted in who you truly are",
       ],
     },
+    economy: {
+      title: "Three balances, three different jobs",
+      description:
+        "Some1sJourney separates purchase points, reward currency, and progression experience. None of these balances converts into another.",
+      currencies: [
+        {
+          name: "PTS",
+          role:
+            "The points balance used for card purchases, trading, and contributions. Existing balances are preserved; new accounts start at zero. Production currently records a 1,000 PTS card price. The 500 PTS target has not been applied.",
+          status: "Current system — economy updates are not deployed",
+        },
+        {
+          name: "Coins",
+          role:
+            "A closed-loop in-app balance for rewards and selected in-app uses. It has no cash withdrawal or conversion to PTS. The wallet and reward code exists locally; production database integration is not deployed.",
+          status: "Preparing for production",
+        },
+        {
+          name: "EXP",
+          role:
+            "Progression experience for levels and achievements. It cannot be used for purchases or converted to PTS or Coins.",
+          status: "In-game progression",
+        },
+      ],
+      rewards: {
+        title: "Coins rewards in the local build",
+        items: [
+          "One-time 1,000 Coins welcome reward for an eligible new account.",
+          "Journey: 25 Coins per unique station, plus 250 Coins for the first completed journey.",
+          "Unique mixed-card discovery: 100 Coins, up to 420 cards in the season.",
+          "Daily quests: only D01 is currently configured to award 300 Coins; other quests do not award Coins.",
+          "Arena entry fees and prizes remain disabled in production; the current prize calculation is a simulation.",
+        ],
+      },
+      note:
+        "These values describe the local implementation; they are not rewards enabled for production accounts. The 500 PTS target card price and 70/30 owner-contributor distribution are not implemented yet.",
+    },
     primaryCta: "enterJourney" as const,
   },
 
@@ -538,7 +575,7 @@ export const enContent: SiteContent = {
         id: "arena",
         title: "Three Cards Narrative Arena",
         summary:
-          "Solo or group narrative table — entry 20–50 PTS by rounds, +10 PTS & XP per correct answer. Rules on the table.",
+          "Solo or group narrative table — entry Coin entry and rewards are not enabled in production; prize payouts remain in simulation.",
         badge: "Live tables",
       },
       {
