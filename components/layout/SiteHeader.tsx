@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GameHubNavMenu } from "@/components/layout/GameHubNavMenu";
 import { HeaderAuthButton } from "@/components/layout/HeaderAuthButton";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -10,21 +10,12 @@ import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { useLocaleContext } from "@/components/providers/LocaleProvider";
 import { localizeHref, type NavLink } from "@/lib/i18n";
 
-const LEFT_NAV_COUNT = 2;
-
 export function SiteHeader() {
   const { locale, content, navLinks } = useLocaleContext();
   const menuCopy = content.navigation.mobileMenu;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  const { leftNavLinks, rightNavLinks } = useMemo(() => {
-    return {
-      leftNavLinks: navLinks.slice(0, LEFT_NAV_COUNT),
-      rightNavLinks: navLinks.slice(LEFT_NAV_COUNT),
-    };
-  }, [navLinks]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -48,6 +39,24 @@ export function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
   const toggleMenu = () => setMenuOpen((open) => !open);
+
+  const logo = (
+    <Link
+      href={localizeHref(locale, "/")}
+      className="flex shrink-0 flex-col items-center"
+      onClick={closeMenu}
+    >
+      <Image
+        src={content.assets.logo}
+        alt={content.brand.name}
+        width={48}
+        height={48}
+        className="h-9 w-9 rounded-lg sm:h-10 sm:w-10 lg:h-12 lg:w-12 lg:rounded-xl"
+        priority
+      />
+      <span className="sr-only">{content.brand.name}</span>
+    </Link>
+  );
 
   function renderNavLink(link: NavLink, onNavigate?: () => void) {
     if (link.id === "game-hub") {
@@ -83,8 +92,19 @@ export function SiteHeader() {
             : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6 lg:gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2 lg:gap-4">
+        <div className="mx-auto hidden max-w-6xl flex-col items-center px-6 lg:flex">
+          <div className="flex h-16 items-center">{logo}</div>
+          <div className="flex items-center gap-4 pb-3">
+            <nav className="flex items-center gap-4" aria-label={locale === "ar" ? "التنقل" : "Navigation"}>
+              {navLinks.map((link) => renderNavLink(link))}
+            </nav>
+            <LanguageSwitcher className="shrink-0" />
+            <HeaderAuthButton />
+          </div>
+        </div>
+
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6 lg:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               ref={menuButtonRef}
               type="button"
@@ -110,38 +130,11 @@ export function SiteHeader() {
               />
             </button>
 
-            <nav
-              className="hidden items-center gap-2 lg:flex lg:gap-3 xl:gap-4"
-              aria-label={locale === "ar" ? "التنقل الرئيسي" : "Primary navigation"}
-            >
-              {leftNavLinks.map((link) => renderNavLink(link))}
-            </nav>
           </div>
 
-          <Link
-            href={localizeHref(locale, "/")}
-            className="flex shrink-0 flex-col items-center"
-            onClick={closeMenu}
-          >
-            <Image
-              src={content.assets.logo}
-              alt={content.brand.name}
-              width={48}
-              height={48}
-              className="h-9 w-9 rounded-lg sm:h-10 sm:w-10 lg:h-12 lg:w-12 lg:rounded-xl"
-              priority
-            />
-            <span className="sr-only">{content.brand.name}</span>
-          </Link>
+          {logo}
 
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2 lg:gap-3">
-            <nav
-              className="hidden items-center gap-2 lg:flex lg:gap-3 xl:gap-4"
-              aria-label={locale === "ar" ? "استكشاف العالم" : "World navigation"}
-            >
-              {rightNavLinks.map((link) => renderNavLink(link))}
-            </nav>
-
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2">
             <LanguageSwitcher className="hidden shrink-0 md:flex" />
             <HeaderAuthButton />
             {/* Balance centered logo against the mobile menu button */}
