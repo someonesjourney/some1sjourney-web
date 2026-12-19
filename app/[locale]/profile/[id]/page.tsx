@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProfileContent } from "@/components/pages/ProfileContent";
 import { getPageMeta, isLocale, type Locale } from "@/lib/i18n";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { getProfileForViewer, getUserProfile } from "@/lib/user-profile";
+import { getUserProfile } from "@/lib/user-profile";
+import { getProfileForViewer } from "@/lib/profile-for-viewer";
 
 export async function generateMetadata({
   params,

@@ -4,7 +4,8 @@ import { ProfileContent } from "@/components/pages/ProfileContent";
 import { getPageMeta, isLocale, localizeHref, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { getProfileForViewer, getUserProfile } from "@/lib/user-profile";
+import { getUserProfile } from "@/lib/user-profile";
+import { getProfileForViewer } from "@/lib/profile-for-viewer";
 
 export async function generateMetadata({
   params,
