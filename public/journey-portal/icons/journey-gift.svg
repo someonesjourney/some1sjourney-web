@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="giftTitle">
+<title id="giftTitle">Someone’s Journey – gift chest concept</title>
+<defs>
+ <linearGradient id="front" x1="19%" y1="0%" x2="90%" y2="100%"><stop stop-color="#697CEE"/><stop offset=".5" stop-color="#4942AD"/><stop offset="1" stop-color="#302165"/></linearGradient>
+ <linearGradient id="cap" x1="18%" y1="4%" x2="91%" y2="100%"><stop stop-color="#B9C6FF"/><stop offset=".32" stop-color="#7BA0FF"/><stop offset=".67" stop-color="#6557CC"/><stop offset="1" stop-color="#483184"/></linearGradient>
+ <linearGradient id="metal" x1="7%" y1="0%" x2="88%" y2="100%"><stop stop-color="#FFF0B3"/><stop offset=".31" stop-color="#FFD177"/><stop offset=".75" stop-color="#E89445"/><stop offset="1" stop-color="#A95443"/></linearGradient>
+ <linearGradient id="ribbon" x1="19%" y1="2%" x2="77%" y2="99%"><stop stop-color="#FFE0A4"/><stop offset=".34" stop-color="#FFB580"/><stop offset=".66" stop-color="#F47681"/><stop offset="1" stop-color="#B23F74"/></linearGradient>
+</defs>
+<!-- Physical box with a present ribbon, not a keyhole or loot-reward sign. -->
+<path d="M34 123 70 84l110-4 47 29v82l-36 41-128-9-32-37z" fill="#221938"/>
+<path d="M31 128l123 11 42-14v79l-25 22-112-9-27-32z" fill="url(#front)" stroke="#35225C" stroke-width="3" stroke-linejoin="round"/>
+<path d="M156 142l66-34-2 74-43 40-13-29z" fill="#48348E" stroke="#372461" stroke-width="3" stroke-linejoin="round"/>
+<path d="M41 149l109 10 1 43-22 10-69-7-19-23z" fill="#443894" stroke="#7F8BF3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M172 160l38-23-2 46-29 27-10-13z" fill="#35256E" stroke="#7D69D3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 129l8 13 10 40 13 22 108 8 7-12 19-7 24-26-1 15-43 40-118-5-27-32z" fill="url(#metal)"/>
+<path d="M24 121 44 91l27-20 78 2 34 14 39 7 10 14-5 24-68 29-128-13z" fill="url(#cap)" stroke="#3D2867" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M26 121l133 19 72-32-4 24-68 29-128-13z" fill="url(#metal)" stroke="#9C5A43" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M32 123l125 20 64-29-3 10-60 26-124-12z" fill="#685EBB"/>
+<path d="M44 91l27-20 78 2 34 14-28 25L45 111z" fill="#A6B5FF" opacity=".59"/>
+<path d="M58 98 77 82l65 3M34 126l38 6m111 1 39-18" fill="none" stroke="#EEE9FF" stroke-width="3.3" stroke-linecap="round" opacity=".76"/>
+<path d="M99 75l21-8 31 8 21 13-28 34-1 24-18 13-27-5 1-25 27-39z" fill="url(#ribbon)" stroke="#A44C70" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M99 136l26 6 17-10-2 28-15 15-27-6z" fill="url(#ribbon)" stroke="#A44C70" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M121 74C97 67 76 51 78 39c3-14 27-17 42 6l11 16c6-16 20-32 36-30 19 2 17 19 1 33-11 10-26 15-39 14z" fill="url(#ribbon)" stroke="#944477" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M117 66C102 61 91 47 94 43c5-5 16 9 23 23Zm23 1c6-13 16-22 22-21 6 1-6 13-22 21z" fill="#82396F"/>
+<path d="M121 62q11-7 20 2l-1 12-9 8-13-6z" fill="url(#metal)" stroke="#A95662" stroke-width="2"/>
+<path d="M119 73l-23 24 17-2 7 10 9-24m11-6 20 20 4-12 12-5-30-9" fill="url(#ribbon)" stroke="#AD536D" stroke-width="2" stroke-linejoin="round"/>
+<path d="M203 57q1 8 4 11 3 3 12 4-9 1-12 4-3 3-4 12-1-9-4-12-3-3-12-4 9-1 12-4 3-3 4-11z" fill="#FFF4E8"/>
+</svg>

@@ -107,3 +107,15 @@ body {
 .gradient-orb-gold {
   background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
 }
+
+
+/* Journey design bridge: the native header, account, and purchases keep their real controls. */
+.journey-native-body { --background:#100e17; --background-secondary:#161320; --surface:#1d1829; --surface-light:#2b243a; --foreground:#fbf5ff; --muted:#d0c6da; --muted-dark:#a79bb8; --accent:#aa8cdd; --accent-light:#cdb3f3; --gold:#dbcbef; --gold-light:#f0e4ff; --border:#d6bcff30; --border-gold:#dac2ff57; }
+.journey-native-body > header:first-of-type { background:#130f1bec; border-block-end: 1px solid var(--border); backdrop-filter: blur(14px); }
+.journey-portal { min-width:0; margin-block-start:104px; color:#fbf5ff; background:#110e18; }
+.journey-portal img,.journey-portal video { max-width:100%; }
+.journey-portal a:focus-visible,.journey-portal button:focus-visible,.journey-portal summary:focus-visible { outline:2px solid #cdb3f3; outline-offset:3px; }
+.journey-portal .page-wrap { min-width:0; }
+@media (max-width: 1023px) { .journey-portal { margin-block-start:calc(56px + env(safe-area-inset-top,0px)); } }
+@media (min-width: 640px) and (max-width: 1023px) { .journey-portal { margin-block-start:calc(64px + env(safe-area-inset-top,0px)); } }
+@media (prefers-reduced-motion: reduce) { .journey-portal *, .journey-portal *::before, .journey-portal *::after { scroll-behavior:auto!important; } }

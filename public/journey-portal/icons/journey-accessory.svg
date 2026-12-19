@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Someone’s Journey – accessory pendant concept</title>
+<defs>
+<linearGradient id="metal" x1="12%" y1="0%" x2="88%" y2="100%"><stop stop-color="#FFF0AC"/><stop offset=".22" stop-color="#FCD06B"/><stop offset=".48" stop-color="#F5A547"/><stop offset=".70" stop-color="#B9603D"/><stop offset="1" stop-color="#F5BA65"/></linearGradient>
+<linearGradient id="side" x1="14%" y1="20%" x2="88%" y2="91%"><stop stop-color="#5A3469"/><stop offset=".47" stop-color="#402646"/><stop offset="1" stop-color="#231937"/></linearGradient>
+<linearGradient id="stone" x1="15%" y1="2%" x2="91%" y2="100%"><stop stop-color="#D7FFFF"/><stop offset=".33" stop-color="#66EBD9"/><stop offset=".67" stop-color="#2C9EA9"/><stop offset="1" stop-color="#263E7B"/></linearGradient>
+<linearGradient id="cord" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#A878BF"/><stop offset=".47" stop-color="#523D74"/><stop offset="1" stop-color="#2D234F"/></linearGradient>
+</defs>
+<path d="M106 66C65 47 44 25 50 14c9-17 53 18 82 45 21-28 55-48 67-41 15 9-21 41-62 54" fill="none" stroke="#271B3F" stroke-width="13" stroke-linecap="round"/>
+<path d="M106 63C66 42 44 23 50 12c9-16 53 17 82 44 21-28 55-48 67-41 15 9-21 41-62 54" fill="none" stroke="url(#cord)" stroke-width="8" stroke-linecap="round"/>
+<path d="M112 65l-2-18 12-14 23 5 8 14-9 20-5-7 6-12-4-7-15-4-8 9 3 16z" fill="url(#metal)" stroke="#AD613C" stroke-width="2" stroke-linejoin="round"/>
+<path d="M126 58l36 13 42 28 7 55-25 49-48 37-34-16-42-44-13-49 32-49z" fill="url(#side)" stroke="#291C37" stroke-width="4" stroke-linejoin="round"/>
+<path d="M121 57l36 12 37 27 6 53-25 45-48 35-30-17-40-42-12-47 33-47z" fill="url(#metal)" stroke="#A86041" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M121 57l36 12 37 27-12 16-36-20-28-11-32 16-22 32-19-6 33-47z" fill="#FFD87D"/>
+<path d="M200 149l-25 45-48 35 2-19 34-29 19-33z" fill="#C4764A"/>
+<path d="M47 124l17 5 14 37 28 27-9 19-40-42z" fill="#DF8C4E"/>
+<path d="M118 81l28 11 36 20 1 36-20 33-34 29-24-17-27-27-14-37 22-32z" fill="#362248" stroke="#8A4E59" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 91l27 10 27 17 2 27-19 31-30 22-20-13-21-24-12-30 19-30z" fill="url(#stone)" stroke="#625099" stroke-width="2.7" stroke-linejoin="round"/>
+<path d="M120 91l27 10-12 24-30 11-31-5 19-30z" fill="#C5FFF3" opacity=".72"/>
+<path d="M174 118l2 27-19 31-30 22 7-34 16-17z" fill="#2755A0" opacity=".64"/>
+<path d="M74 131l31 5 29 28-7 34-20-13-21-24z" fill="#51D1C3" opacity=".64"/>
+<path d="M146 102l28 16-24 29-16 17-29-28 30-11z" fill="#2BABC4" opacity=".77"/>
+<path d="M94 112l18-8 10 4-20 11-13 2z" fill="#F5FFFF"/>
+<path d="M65 102l12-17 16-8m62 105-24 22" fill="none" stroke="#FFF1B4" stroke-width="4" stroke-linecap="round"/>
+<path d="M213 71q0 12 4 16 4 4 15 4-11 1-15 5-4 4-4 15-1-11-5-15-4-4-15-5 11 0 15-4 4-4 5-16Z" fill="#EEFFFC"/>
+</svg>

@@ -1,0 +1,1 @@
+document.querySelectorAll('.journey-portal .interactive-index details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)for(const other of d.closest('.interactive-index').querySelectorAll('details[open]'))if(other!==d)other.open=false;}));

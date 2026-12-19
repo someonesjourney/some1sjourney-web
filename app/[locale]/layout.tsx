@@ -1,3 +1,4 @@
+import { PortalNavigation } from "@/components/portal/PortalNavigation";
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -104,9 +105,10 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir} className={`${inter.variable} ${notoSansArabic.variable} h-full scroll-smooth`}>
-      <body className={`min-h-full bg-background text-foreground antialiased ${fontClass}`}>
+      <body className={`journey-native-body min-h-full bg-background text-foreground antialiased ${fontClass}`}>
         <LocaleProvider locale={locale}>
           <AuthProvider>
+            <PortalNavigation />
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
