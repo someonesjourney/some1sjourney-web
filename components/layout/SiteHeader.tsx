@@ -2,153 +2,150 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { GameHubNavMenu } from "@/components/layout/GameHubNavMenu";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HeaderAuthButton } from "@/components/layout/HeaderAuthButton";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { useLocaleContext } from "@/components/providers/LocaleProvider";
-import { localizeHref, type NavLink } from "@/lib/i18n";
+import { localizeHref, switchLocalePath, type NavLink } from "@/lib/i18n";
+import styles from "./SiteHeader.module.css";
+
+type Panel = "play" | "explore" | "menu" | "account";
+
+function HeaderIcon({ name }: { name: "account" | "menu" | "chevron" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {name === "account" ? <><circle cx="12" cy="7.5" r="3" /><path d="M5 20v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1" /></>
+        : name === "menu" ? <path d="M4 6h16M4 12h16M4 18h11" />
+          : <path d="m7 10 5 5 5-5" />}
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const { locale, content, navLinks } = useLocaleContext();
-  const menuCopy = content.navigation.mobileMenu;
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const close = () => setPanel(null);
+  const ar = locale === "ar";
+  const playLabel = ar ? "العب" : "Play";
+  const exploreLabel = ar ? "استكشف" : "Explore";
+  const menuLabel = ar ? "القائمة" : "Menu";
+  const accountLabel = content.navigation.mobileMenu.account;
+  const localized = (href: string, label: string): NavLink => ({ href: localizeHref(locale, href), label });
+
+  const playLinks = [
+    ...navLinks.filter((link) => link.id === "game-hub"),
+    localized("/combat", ar ? "نظام القتال" : "Combat System"),
+    localized("/app", ar ? "افتح التطبيق" : "Open the App"),
+  ];
+  const exploreLinks = navLinks.filter((link) => link.id !== "game-hub");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    function onResize() {
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        setMenuOpen(false);
-      }
+    if (!panel) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const dismissAtBreakpoint = () => setPanel(null);
+    function pointerOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setPanel(null);
     }
-
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [menuOpen]);
-
-  const closeMenu = () => setMenuOpen(false);
-  const toggleMenu = () => setMenuOpen((open) => !open);
-
-  const logo = (
-    <Link
-      href={localizeHref(locale, "/")}
-      className="flex shrink-0 flex-col items-center"
-      onClick={closeMenu}
-    >
-      <Image
-        src={content.assets.logo}
-        alt={content.brand.name}
-        width={48}
-        height={48}
-        className="h-9 w-9 rounded-lg sm:h-10 sm:w-10 lg:h-12 lg:w-12 lg:rounded-xl"
-        priority
-      />
-      <span className="sr-only">{content.brand.name}</span>
-    </Link>
-  );
-
-  function renderNavLink(link: NavLink, onNavigate?: () => void) {
-    if (link.id === "game-hub") {
-      return (
-        <GameHubNavMenu
-          key={link.href}
-          hubHref={link.href}
-          label={link.label}
-          variant="desktop"
-          onNavigate={onNavigate}
-        />
-      );
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const trigger = headerRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="journey-header-${panel}"]`);
+      if (headerRef.current?.contains(document.activeElement)) trigger?.focus();
+      setPanel(null);
     }
+    desktop.addEventListener("change", dismissAtBreakpoint);
+    document.addEventListener("pointerdown", pointerOutside);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      desktop.removeEventListener("change", dismissAtBreakpoint);
+      document.removeEventListener("pointerdown", pointerOutside);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [panel]);
 
+  function links(items: NavLink[]) {
     return (
-      <Link
-        key={link.href}
-        href={link.href}
-        className="whitespace-nowrap text-xs text-muted transition hover:text-foreground lg:text-sm"
-        onClick={onNavigate}
-      >
-        {link.label}
-      </Link>
+      <ul className={styles.links}>
+        {items.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined} onClick={close}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  function disclosure(id: Panel, label: string, children: ReactNode, className = "") {
+    const isOpen = panel === id;
+    return (
+      <div className={`${styles.control} ${className}`}>
+        <button
+          className={styles.trigger}
+          type="button"
+          aria-label={label}
+          aria-expanded={isOpen}
+          aria-controls={`journey-header-${id}`}
+          onClick={() => setPanel(isOpen ? null : id)}
+        >
+          {id === "menu" && <HeaderIcon name="menu" />}
+          {id === "account" && <HeaderIcon name="account" />}
+          <span className={id === "account" ? styles.accountLabel : undefined}>{label}</span>
+          {(id === "play" || id === "explore") && <HeaderIcon name="chevron" />}
+        </button>
+        <div className={styles.panel} id={`journey-header-${id}`} hidden={!isOpen}>{children}</div>
+      </div>
     );
   }
 
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)] transition duration-300 ${
-          scrolled
-            ? "border-b border-border bg-background/80 backdrop-blur-md"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto hidden max-w-6xl flex-col items-center px-6 lg:flex">
-          <div className="flex h-16 items-center">{logo}</div>
-          <div className="flex items-center gap-4 pb-3">
-            <nav className="flex items-center gap-4" aria-label={locale === "ar" ? "التنقل" : "Navigation"}>
-              {navLinks.map((link) => renderNavLink(link))}
-            </nav>
-            <LanguageSwitcher className="shrink-0" />
-            <HeaderAuthButton />
-          </div>
+    <header
+      ref={headerRef}
+      className={styles.header}
+      onBlur={(event) => {
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <div className={styles.row}>
+        <nav className={styles.start} aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}>
+          {disclosure("play", playLabel, links(playLinks), styles.desktop)}
+          {disclosure("explore", exploreLabel, links(exploreLinks), styles.desktop)}
+          {disclosure("menu", menuLabel, (
+            <>
+              <p className={styles.groupLabel}>{playLabel}</p>
+              {links(playLinks)}
+              <p className={styles.groupLabel}>{exploreLabel}</p>
+              {links(exploreLinks)}
+            </>
+          ), styles.mobile)}
+        </nav>
+
+        <Link className={styles.brand} href={localizeHref(locale, "/")} onClick={close}>
+          <Image
+            src="/journey-portal/app-logo.png"
+            alt={content.brand.name}
+            width={728}
+            height={475}
+            sizes="(max-width: 767px) 62px, 74px"
+            preload
+          />
+        </Link>
+
+        <div className={styles.end}>
+          <Link
+            className={styles.language}
+            href={switchLocalePath(pathname, ar ? "en" : "ar")}
+            aria-label={ar ? "Switch to English" : "غيّر اللغة إلى العربية"}
+            lang={ar ? "en" : "ar"}
+            onClick={close}
+          >
+            {ar ? "EN" : "عربي"}
+          </Link>
+          {disclosure("account", accountLabel, <HeaderAuthButton variant="mobile" onNavigate={close} />, styles.account)}
         </div>
-
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6 lg:hidden">
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/40 lg:hidden"
-              aria-label={menuOpen ? menuCopy.close : menuCopy.open}
-              aria-expanded={menuOpen}
-              onClick={toggleMenu}
-            >
-              <span
-                className={`absolute block h-0.5 w-4 bg-foreground transition duration-200 ${
-                  menuOpen ? "translate-y-0 rotate-45" : "-translate-y-1"
-                }`}
-              />
-              <span
-                className={`absolute block h-0.5 w-4 bg-foreground transition duration-200 ${
-                  menuOpen ? "opacity-0" : "opacity-100"
-                }`}
-              />
-              <span
-                className={`absolute block h-0.5 w-4 bg-foreground transition duration-200 ${
-                  menuOpen ? "translate-y-0 -rotate-45" : "translate-y-1"
-                }`}
-              />
-            </button>
-
-          </div>
-
-          {logo}
-
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2">
-            <LanguageSwitcher className="hidden shrink-0 md:flex" />
-            <HeaderAuthButton />
-            {/* Balance centered logo against the mobile menu button */}
-            <div className="w-11 shrink-0 lg:hidden" aria-hidden />
-          </div>
-        </div>
-      </header>
-
-      <MobileNavDrawer
-        open={menuOpen}
-        onClose={closeMenu}
-        navLinks={navLinks}
-        menuButtonRef={menuButtonRef}
-      />
-    </>
+      </div>
+    </header>
   );
 }
