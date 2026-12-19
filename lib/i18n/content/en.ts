@@ -1038,7 +1038,7 @@ export const enContent: SiteContent = {
       title: "Backend not connected",
       description:
         "Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (same project as the Expo app) to load real profiles.",
-      downloadLabel: "Get the app",
+      downloadLabel: "Open the web app",
     },
     empty: {
       title: "Sign in or enter a Journey ID",
@@ -1110,12 +1110,12 @@ export const enContent: SiteContent = {
     notFound: {
       title: "Identity not found",
       description:
-        "No profile exists for this user ID. Sign up in the app or on this page to begin your journey.",
+        "Sign in to open your own profile, or check that the profile link is correct.",
       backLabel: "Back to profile lookup",
     },
     sections: {
-      identity: "Your Identity",
-      tribe: "Your Tribe",
+      identity: "Seasonal Identity",
+      tribe: "Your Card Team",
       pts: "PTS",
       level: "Level",
       memories: "Memory Highlights",
@@ -1136,14 +1136,20 @@ export const enContent: SiteContent = {
     actions: {
       share: "Share Profile",
       copied: "Link copied",
-      openInApp: "Open in Expo Go",
-      viewInApp: "Continue in the app",
+      openInApp: "Open the web app",
+      viewInApp: "Keep playing in your browser.",
     },
     journeyId: "User ID",
     ptsUnit: "PTS",
     levelPrefix: "Level",
     emptyMemories: "No public memories yet.",
-    emptyMyCards: "No collected cards yet — build your collection in the app.",
+    emptyMyCards: "No collected cards yet — build your collection in the web app.",
+    emptyIdentity: { title: "Seasonal identity not selected", description: "Choose your seasonal identity in the game. It is separate from the cards you own." },
+    emptyTeam: "You do not have a card team yet.",
+    teamUnavailable: "Team details are temporarily unavailable.",
+    teamPrivate: "Team details are available in your own account.",
+    teamRoles: { leader: "Team Leader", member: "Team Member" },
+    avatar: { title: "Profile picture", choose: "Choose a card as your picture", card: "Card", placeholder: "Pick a card", owned: "Owned", team: "Team card", save: "Save picture", saving: "Saving…", saved: "Profile picture saved.", error: "Could not save this card as your picture. Refresh and try again." },
   },
 };
 

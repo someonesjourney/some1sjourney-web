@@ -571,5 +571,11 @@ export type SiteContent = {
     levelPrefix: string;
     emptyMemories: string;
     emptyMyCards: string;
+    emptyIdentity: { title: string; description: string };
+    emptyTeam: string;
+    teamUnavailable: string;
+    teamPrivate: string;
+    teamRoles: { leader: string; member: string };
+    avatar: { title: string; choose: string; card: string; placeholder: string; owned: string; team: string; save: string; saving: string; saved: string; error: string };
   };
 };

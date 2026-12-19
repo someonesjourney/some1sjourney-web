@@ -1039,7 +1039,7 @@ export const arContent: SiteContent = {
       title: "الخادم غير متصل",
       description:
         "أضف NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY (نفس مشروع Expo) لتحميل الملفات الحقيقية.",
-      downloadLabel: "حمّل التطبيق",
+      downloadLabel: "افتح التطبيق على الويب",
     },
     empty: {
       title: "سجّل الدخول أو أدخل معرّف الرحلة",
@@ -1111,12 +1111,12 @@ export const arContent: SiteContent = {
     notFound: {
       title: "الهوية غير موجودة",
       description:
-        "لا يوجد ملف بهذا المعرّف. سجّل في التطبيق أو هنا لبدء رحلتك.",
+        "سجّل الدخول عشان تفتح صفحة حسابك، أو اتأكد من رابط البروفايل.",
       backLabel: "العودة إلى البحث",
     },
     sections: {
-      identity: "هويتك",
-      tribe: "قبيلتك",
+      identity: "هوية الموسم",
+      tribe: "فريق كارتك",
       pts: "PTS",
       level: "المستوى",
       memories: "أبرز الذكريات",
@@ -1137,13 +1137,19 @@ export const arContent: SiteContent = {
     actions: {
       share: "مشاركة الملف",
       copied: "تم نسخ الرابط",
-      openInApp: "فتح في Expo Go",
-      viewInApp: "تابع في التطبيق",
+      openInApp: "افتح التطبيق على الويب",
+      viewInApp: "كمّل اللعب من متصفحك.",
     },
     journeyId: "معرّف المستخدم",
     ptsUnit: "PTS",
     levelPrefix: "المستوى",
     emptyMemories: "لا توجد ذكريات عامة بعد.",
-    emptyMyCards: "لا توجد كروت مجمّعة بعد — ابنِ مجموعتك من التطبيق.",
+    emptyMyCards: "مفيش كروت في مجموعتك لسه. تقدر تبني مجموعتك من تطبيق الويب.",
+    emptyIdentity: { title: "لسه ما اخترتش هوية الموسم", description: "اختار هوية الموسم من اللعبة. الهوية منفصلة عن الكروت اللي بتملكها." },
+    emptyTeam: "لسه مفيش فريق كارت مرتبط بحسابك.",
+    teamUnavailable: "بيانات الفريق مش متاحة دلوقتي.",
+    teamPrivate: "بيانات الفريق بتظهر في صفحة حسابك.",
+    teamRoles: { leader: "قائد الفريق", member: "عضو الفريق" },
+    avatar: { title: "الصورة الشخصية", choose: "اختار كارت لصورتك", card: "الكارت", placeholder: "اختار كارت", owned: "من مجموعتك", team: "كارت فريق", save: "احفظ الصورة", saving: "جارٍ الحفظ…", saved: "الصورة الشخصية اتحدثت.", error: "ما قدرناش نحفظ الصورة. حدّث الصفحة وجرّب تاني." },
   },
 };

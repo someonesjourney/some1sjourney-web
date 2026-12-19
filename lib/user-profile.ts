@@ -1,3 +1,4 @@
+import type { AvatarCard } from "./supabase/profile-avatar-cards";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Locale } from "./i18n";
 import {
@@ -42,9 +43,8 @@ export type ProfileCardStat = {
 export type TribeData = {
   id: string;
   name: string;
-  role: string;
-  memberCount: number;
-  collectivePattern: string;
+  role: "leader" | "member";
+  memberCount: number | null;
 };
 
 export type MemoryHighlight = {
@@ -57,14 +57,17 @@ export type MemoryHighlight = {
 export type UserProfile = {
   id: string;
   name: string;
-  identityCard: IdentityCardData;
-  tribe: TribeData;
-  pts: number;
+  avatarUrl: string | null;
+  avatarCards: AvatarCard[];
+  identityCard: IdentityCardData | null;
+  tribe: TribeData | null;
+  teamStatus: "private" | "unavailable" | "found" | "empty";
+  pts: number | null;
   memories: MemoryHighlight[];
-  level: number;
+  level: number | null;
   season: {
     name: string;
-    stage: string;
+    stage: string | null;
   };
   ownedCards: ProfileCardStat[];
 };
@@ -105,8 +108,8 @@ export async function fetchUserProfile(
     name: profile.name,
     pts: profile.pts,
     level: profile.level,
-    identityCard: profile.identityCard.name,
-    tribe: profile.tribe.name,
+    identityCard: profile.identityCard?.name,
+    tribe: profile.tribe?.name,
   });
 
   return { status: "found", profile };
@@ -123,11 +126,6 @@ export async function getUserProfile(
 /** Build a shareable profile URL for the marketing site. */
 export function getProfileSharePath(userId: string): string {
   return `/profile/${encodeURIComponent(userId)}`;
-}
-
-/** Deep link for opening profile in the Expo app. */
-export function getProfileExpoDeepLink(userId: string): string {
-  return `some1sjourney://profile/${encodeURIComponent(userId)}`;
 }
 
 /** Canonical Supabase table mapping (single source of truth with Expo). */

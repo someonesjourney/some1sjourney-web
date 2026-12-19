@@ -20,7 +20,7 @@ export async function generateMetadata({
   if (result.status === "found") {
     return {
       title: `${result.profile.name} — ${meta.title}`,
-      description: result.profile.identityCard.archetype,
+      description: result.profile.identityCard?.archetype ?? meta.description,
     };
   }
 
