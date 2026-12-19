@@ -1,8 +1,10 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Locale } from "./i18n";
 import {
-  fetchPublicProfileFromSupabase,
+  fetchProfileFromSupabase,
   isUuid,
 } from "./supabase/fetch-public-profile";
+import { createClient } from "./supabase/server";
 import { isSupabaseConfigured } from "./supabase/config";
 import { logSyncVerification } from "./debug/syncVerification";
 
@@ -84,6 +86,7 @@ function normalizeUserId(userId: string | undefined | null): string | null {
 async function fetchUserProfile(
   userId: string,
   locale: Locale = "en",
+  useOwnSession = false,
 ): Promise<UserProfileResult> {
   const normalized = normalizeUserId(userId);
   if (!normalized) return { status: "invalid_id" };
@@ -92,7 +95,14 @@ async function fetchUserProfile(
     return { status: "unconfigured" };
   }
 
-  const profile = await fetchPublicProfileFromSupabase(normalized, locale);
+  let sessionClient: SupabaseClient | undefined;
+  if (useOwnSession) {
+    const client = await createClient();
+    const { data: { user } } = await client.auth.getUser();
+    // A requested ID is not proof of ownership; never use the session for another profile.
+    if (user?.id === normalized.toLowerCase()) sessionClient = client;
+  }
+  const profile = await fetchProfileFromSupabase(normalized.toLowerCase(), locale, sessionClient);
   if (!profile) {
     logSyncVerification("profile_not_found", { userId: normalized });
     return { status: "not_found" };
@@ -116,6 +126,14 @@ export async function getUserProfile(
 ): Promise<UserProfileResult> {
   if (!userId?.trim()) return { status: "invalid_id" };
   return fetchUserProfile(userId, locale);
+}
+
+/** Only use the verified viewer's session for their own rendered profile. */
+export async function getProfileForViewer(
+  userId: string,
+  locale: Locale,
+): Promise<UserProfileResult> {
+  return fetchUserProfile(userId, locale, true);
 }
 
 /** Build a shareable profile URL for the marketing site. */
