@@ -1,6 +1,7 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Locale } from "./i18n";
 import {
-  fetchPublicProfileFromSupabase,
+  fetchProfileFromSupabase,
   isUuid,
 } from "./supabase/fetch-public-profile";
 import { isSupabaseConfigured } from "./supabase/config";
@@ -81,9 +82,10 @@ function normalizeUserId(userId: string | undefined | null): string | null {
   return trimmed;
 }
 
-async function fetchUserProfile(
+export async function fetchUserProfile(
   userId: string,
   locale: Locale = "en",
+  sessionClient?: SupabaseClient,
 ): Promise<UserProfileResult> {
   const normalized = normalizeUserId(userId);
   if (!normalized) return { status: "invalid_id" };
@@ -92,7 +94,7 @@ async function fetchUserProfile(
     return { status: "unconfigured" };
   }
 
-  const profile = await fetchPublicProfileFromSupabase(normalized, locale);
+  const profile = await fetchProfileFromSupabase(normalized.toLowerCase(), locale, sessionClient);
   if (!profile) {
     logSyncVerification("profile_not_found", { userId: normalized });
     return { status: "not_found" };

@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Locale } from "@/lib/i18n";
 import { getNftNumericId } from "@/lib/cardImageUrl";
 import {
@@ -9,7 +10,6 @@ import type { MemoryHighlight, UserProfile } from "@/lib/user-profile";
 
 type ProfileRow = {
   user_id: string;
-  email: string;
   username: string | null;
   display_name: string | null;
 };
@@ -57,7 +57,6 @@ function resolveDisplayName(profile: ProfileRow): string {
   return (
     profile.display_name?.trim() ||
     profile.username?.trim() ||
-    profile.email.split("@")[0] ||
     "Traveler"
   );
 }
@@ -92,16 +91,17 @@ function mapMemories(rows: MemoryRow[]): MemoryHighlight[] {
   });
 }
 
-export async function fetchPublicProfileFromSupabase(
+export async function fetchProfileFromSupabase(
   userId: string,
   locale: Locale = "en",
+  sessionClient?: SupabaseClient,
 ): Promise<UserProfile | null> {
-  const supabase = getSupabase();
+  const supabase = sessionClient ?? getSupabase();
   if (!supabase || !isUuid(userId)) return null;
 
   const { data: profileRow, error: profileError } = await supabase
     .from("profiles")
-    .select("user_id, email, username, display_name")
+    .select("user_id, username, display_name")
     .eq("user_id", userId)
     .maybeSingle();
 

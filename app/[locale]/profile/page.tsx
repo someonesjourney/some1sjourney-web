@@ -5,6 +5,7 @@ import { getPageMeta, isLocale, localizeHref, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getUserProfile } from "@/lib/user-profile";
+import { getProfileForViewer } from "@/lib/profile-for-viewer";
 
 export async function generateMetadata({
   params,
@@ -64,7 +65,7 @@ export default async function ProfilePage({
     return <ProfileContent profile={null} userId={null} />;
   }
 
-  const result = await getUserProfile(userId, locale);
+  const result = await getProfileForViewer(userId, locale);
 
   return (
     <ProfileContent
