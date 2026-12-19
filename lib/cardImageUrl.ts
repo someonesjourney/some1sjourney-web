@@ -10,7 +10,7 @@ function extractNftNumericId(nftCardId: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function isAllowedImageUrl(url: string): boolean {
+export function isAllowedImageUrl(url: string): boolean {
   if (url.startsWith("/")) {
     return !url.startsWith("//");
   }

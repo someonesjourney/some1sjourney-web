@@ -5,6 +5,8 @@ import {
   buildProfileCardStat,
   fetchOwnedProfileCards,
 } from "@/lib/supabase/fetch-profile-cards";
+import { cleanAvatarUrl, getAvatarCards } from "@/lib/supabase/profile-avatar-cards";
+import { resolveProfileLevel } from "@/lib/profile-player-level";
 import { getSupabase } from "@/lib/supabase";
 import type { MemoryHighlight, UserProfile } from "@/lib/user-profile";
 
@@ -12,6 +14,7 @@ type ProfileRow = {
   user_id: string;
   username: string | null;
   display_name: string | null;
+  avatar_url?: string | null;
 };
 
 type IdentityCardRow = {
@@ -27,17 +30,21 @@ type IdentityCardRow = {
 
 type UserStatsRow = {
   total_points: number | null;
-  level: number | null;
+  xp: number | null;
 };
 
-type TeamMemberRow = {
-  team_id: string;
-  card_teams: {
-    id: string;
-    card_name_ar: string;
-    card_name_en: string;
-    member_count: number;
-  } | null;
+type ViewerTeam = {
+  id: string;
+  card_id: string;
+  library_image_url: string | null;
+  library_name_ar: string | null;
+  library_name_en: string | null;
+  card_name_ar: string | null;
+  card_name_en: string | null;
+  custom_name: string | null;
+  member_count: number | null;
+  my_role: "leader" | "member";
+  is_identity_team: boolean | null;
 };
 
 type MemoryRow = {
@@ -99,11 +106,10 @@ export async function fetchProfileFromSupabase(
   const supabase = sessionClient ?? getSupabase();
   if (!supabase || !isUuid(userId)) return null;
 
-  const { data: profileRow, error: profileError } = await supabase
-    .from("profiles")
-    .select("user_id, username, display_name")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const profiles = supabase.from("profiles");
+  const { data: profileRow, error: profileError } = sessionClient
+    ? await profiles.select("user_id, username, display_name, avatar_url").eq("user_id", userId).maybeSingle()
+    : await profiles.select("user_id, username, display_name").eq("user_id", userId).maybeSingle();
 
   if (profileError || !profileRow) return null;
 
@@ -112,7 +118,8 @@ export async function fetchProfileFromSupabase(
   const [
     { data: identityRow },
     { data: statsRow },
-    { data: teamMemberRow },
+    { data: viewerTeams, error: teamError },
+    { data: staffBadge },
     { data: memoryRows },
     seasonKeyResult,
   ] = await Promise.all([
@@ -125,16 +132,13 @@ export async function fetchProfileFromSupabase(
       .maybeSingle(),
     supabase
       .from("user_stats")
-      .select("total_points, level")
+      .select("total_points, xp")
       .eq("user_id", userId)
       .maybeSingle(),
-    supabase
-      .from("team_members")
-      .select(
-        "team_id, card_teams ( id, card_name_ar, card_name_en, member_count )",
-      )
-      .eq("user_id", userId)
-      .maybeSingle(),
+    sessionClient
+      ? sessionClient.rpc("get_my_teams")
+      : Promise.resolve({ data: null, error: null }),
+    supabase.rpc("get_public_staff_badge", { p_user_id: userId }),
     supabase
       .from("card_memories")
       .select("id, note, created_at")
@@ -146,7 +150,9 @@ export async function fetchProfileFromSupabase(
 
   const identity = identityRow as IdentityCardRow | null;
   const stats = statsRow as UserStatsRow | null;
-  const teamMember = teamMemberRow as TeamMemberRow | null;
+  const teams: ViewerTeam[] = Array.isArray(viewerTeams) ? viewerTeams : [];
+  const team = teams.find((row) => row.is_identity_team === true)
+    ?? teams.find((row) => row.my_role === "leader") ?? teams[0];
   const memories = (memoryRows ?? []) as MemoryRow[];
 
   const identityCardId = identity?.nft_card_id?.trim() ?? null;
@@ -167,7 +173,7 @@ export async function fetchProfileFromSupabase(
       ? "عضو"
       : "Member";
 
-  const [identityCardStat, ownedCards] = await Promise.all([
+  const [identityCardStat, ownedCards, avatarCards] = await Promise.all([
     identityCardId
       ? buildProfileCardStat(supabase, identityCardId, locale, {
           fallbackName: cardName,
@@ -176,6 +182,7 @@ export async function fetchProfileFromSupabase(
         })
       : Promise.resolve(null),
     fetchOwnedProfileCards(supabase, userId, locale, identityCardId, 5),
+    sessionClient ? getAvatarCards(sessionClient, userId, locale, teams) : Promise.resolve([]),
   ]);
 
   const seasonKey =
@@ -183,21 +190,15 @@ export async function fetchProfileFromSupabase(
       ? seasonKeyResult.data
       : "Season One";
 
-  const tribeTeam = teamMember?.card_teams;
-  const tribeName = tribeTeam
-    ? pickLocalized(locale, "card_name_en", "card_name_ar", {
-        card_name_en: tribeTeam.card_name_en,
-        card_name_ar: tribeTeam.card_name_ar,
-      })
-    : cardName;
-
   const power = identityCardStat?.power ?? 0;
   const defend = identityCardStat?.defend ?? 0;
 
   return {
     id: profile.user_id,
     name: resolveDisplayName(profile),
-    identityCard: {
+    avatarUrl: cleanAvatarUrl(profile.avatar_url) ?? avatarCards[0]?.imageUrl ?? null,
+    avatarCards,
+    identityCard: identityCardId ? {
       id: getNftNumericId(identityCardId),
       cardId: identityCardId ?? "",
       name: identityCardStat?.name ?? cardName,
@@ -209,19 +210,19 @@ export async function fetchProfileFromSupabase(
       rarity: identityCardStat?.rarity ?? "identity",
       role: destinyRole,
       tags: identityCardStat?.tags ?? [],
-    },
-    tribe: {
-      id: tribeTeam?.id ?? `team-${profile.user_id}`,
-      name: tribeName,
-      role: destinyRole,
-      memberCount: tribeTeam?.member_count ?? 1,
-      collectivePattern: cardArchetype,
-    },
-    pts: stats?.total_points ?? 0,
-    level: stats?.level ?? 1,
+    } : null,
+    tribe: team ? {
+      id: team.id,
+      name: team.custom_name?.trim() || pickLocalized(locale, "card_name_en", "card_name_ar", { card_name_ar: team.card_name_ar, card_name_en: team.card_name_en }),
+      role: team.my_role,
+      memberCount: team.member_count,
+    } : null,
+    teamStatus: !sessionClient ? "private" : teamError ? "unavailable" : team ? "found" : "empty",
+    pts: stats?.total_points ?? null,
+    level: resolveProfileLevel(stats?.xp, staffBadge),
     season: {
       name: seasonKey,
-      stage: identity?.stage_at_creation ?? seasonKey,
+      stage: identity?.stage_at_creation ?? null,
     },
     memories: mapMemories(memories),
     ownedCards:

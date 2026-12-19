@@ -5,12 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, Suspense } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ProfileAuthPanel } from "@/components/profile/ProfileAuthPanel";
+import { ProfileAvatarPicker } from "@/components/profile/ProfileAvatarPicker";
 import { ProfileGameCard } from "@/components/profile/ProfileGameCard";
 import { GradientBackground } from "@/components/ui/GradientBackground";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { EXPO_GO_URL, getSiteContent, localizeHref, SITE_URL } from "@/lib/i18n";
+import { getSiteContent, localizeHref, SITE_URL } from "@/lib/i18n";
 import {
-  getProfileExpoDeepLink,
   getProfileSharePath,
   type UserProfile,
 } from "@/lib/user-profile";
@@ -39,7 +39,7 @@ export function ProfileContent({
   }
 
   if (unconfigured) {
-    return <ProfileUnconfigured copy={copy} locale={locale} />;
+    return <ProfileUnconfigured copy={copy} />;
   }
 
   if (!userId) {
@@ -79,10 +79,8 @@ function ProfileLoadingState({
 
 function ProfileUnconfigured({
   copy,
-  locale,
 }: {
   copy: ReturnType<typeof getSiteContent>["profile"];
-  locale: ReturnType<typeof useLocale>;
 }) {
   return (
     <div className="relative min-h-[60vh] overflow-hidden py-24">
@@ -91,7 +89,7 @@ function ProfileUnconfigured({
         <h1 className="text-3xl font-semibold text-foreground">{copy.unconfigured.title}</h1>
         <p className="mt-4 text-muted">{copy.unconfigured.description}</p>
         <Link
-          href={localizeHref(locale, "/download")}
+          href="/app/"
           className="mt-8 inline-flex rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition hover:border-border-gold hover:text-gold"
         >
           {copy.unconfigured.downloadLabel}
@@ -230,7 +228,6 @@ function ProfileView({
 }) {
   const [copied, setCopied] = useState(false);
   const shareUrl = `${SITE_URL}${localizeHref(locale, getProfileSharePath(profile.id))}`;
-  const expoDeepLink = getProfileExpoDeepLink(profile.id);
 
   async function handleShare() {
     try {
@@ -276,6 +273,7 @@ function ProfileView({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {copy.label}
             </p>
+            <ProfileAvatarPicker avatarUrl={profile.avatarUrl} options={profile.avatarCards} name={profile.name} labels={copy.avatar} />
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
               {profile.name}
             </h1>
@@ -292,12 +290,13 @@ function ProfileView({
             >
               {copied ? copy.actions.copied : copy.actions.share}
             </button>
-            <a
-              href={EXPO_GO_URL || expoDeepLink}
+            <Link
+              href="/app/"
+              prefetch={false}
               className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-gold-light"
             >
               {copy.actions.openInApp}
-            </a>
+            </Link>
           </div>
         </motion.div>
 
@@ -306,6 +305,7 @@ function ProfileView({
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold">
               {copy.sections.identity}
             </p>
+            {profile.identityCard ? <>
             <ProfileGameCard
               card={{
                 cardId: profile.identityCard.cardId || String(profile.identityCard.id),
@@ -325,23 +325,27 @@ function ProfileView({
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {profile.identityCard.archetype}
             </p>
+            </> : <div className="rounded-2xl border border-border bg-surface/50 p-5">
+              <h3 className="text-lg font-semibold text-foreground">{copy.emptyIdentity.title}</h3>
+              <p className="mt-2 text-sm text-muted">{copy.emptyIdentity.description}</p>
+            </div>}
           </motion.div>
 
           <div className="space-y-6">
             <motion.div {...delayed(0.15)} className="grid gap-4 sm:grid-cols-3">
               <StatCard
                 label={copy.sections.level}
-                value={`${copy.levelPrefix} ${profile.level}`}
+                value={profile.level == null ? "—" : `${copy.levelPrefix} ${profile.level}`}
               />
               <StatCard
                 label={copy.sections.pts}
-                value={profile.pts.toLocaleString(locale === "ar" ? "ar-EG" : "en-US")}
+                value={profile.pts?.toLocaleString(locale === "ar" ? "ar-EG-u-nu-latn" : "en-US") ?? "—"}
                 accent
               />
               <StatCard
                 label={copy.sections.season}
                 value={profile.season.name}
-                sub={profile.season.stage}
+                sub={profile.season.stage && profile.season.stage !== profile.season.name ? profile.season.stage : undefined}
               />
             </motion.div>
 
@@ -349,27 +353,24 @@ function ProfileView({
               <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
                 {copy.sections.tribe}
               </p>
-              <h3 className="mt-3 text-2xl font-semibold text-foreground">
-                {profile.tribe.name}
-              </h3>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-                <div>
-                  <dt className="text-xs text-muted-dark">{copy.tribeLabels.role}</dt>
-                  <dd className="mt-1 text-sm text-foreground">{profile.tribe.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-dark">{copy.tribeLabels.members}</dt>
-                  <dd className="mt-1 text-sm text-foreground">
-                    {profile.tribe.memberCount.toLocaleString(
-                      locale === "ar" ? "ar-EG" : "en-US",
-                    )}
-                  </dd>
-                </div>
-                <div className="sm:col-span-1">
-                  <dt className="text-xs text-muted-dark">{copy.tribeLabels.pattern}</dt>
-                  <dd className="mt-1 text-sm text-muted">{profile.tribe.collectivePattern}</dd>
-                </div>
-              </dl>
+              {profile.tribe ? <>
+                <h3 className="mt-3 text-2xl font-semibold text-foreground">{profile.tribe.name}</h3>
+                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs text-muted-dark">{copy.tribeLabels.role}</dt>
+                    <dd className="mt-1 text-sm text-foreground">{copy.teamRoles[profile.tribe.role]}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-dark">{copy.tribeLabels.members}</dt>
+                    <dd className="mt-1 text-sm text-foreground">
+                      {profile.tribe.memberCount?.toLocaleString(locale === "ar" ? "ar-EG-u-nu-latn" : "en-US") ?? "—"}
+                    </dd>
+                  </div>
+                </dl>
+              </> : <p className="mt-3 text-sm text-muted">
+                {profile.teamStatus === "unavailable" ? copy.teamUnavailable :
+                  profile.teamStatus === "private" ? copy.teamPrivate : copy.emptyTeam}
+              </p>}
             </motion.div>
 
             <motion.div {...delayed(0.22)}>
@@ -424,18 +425,12 @@ function ProfileView({
               {...delayed(0.3)}
               className="rounded-2xl border border-[var(--border-gold)] bg-gradient-to-br from-surface/80 to-background-secondary p-6"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
-                {copy.sections.season}
-              </p>
-              <p className="mt-2 text-lg font-semibold text-foreground">
-                {profile.season.name} — {profile.season.stage}
-              </p>
               <p className="mt-3 text-sm text-muted">{copy.actions.viewInApp}</p>
               <Link
-                href={localizeHref(locale, "/download")}
+                href="/app/"
                 className="mt-4 inline-flex text-sm text-gold hover:text-gold-light"
               >
-                {getSiteContent(locale).ctas.enterJourney.label}{" "}
+                {copy.actions.openInApp}{" "}
                 <span aria-hidden>{locale === "ar" ? "←" : "→"}</span>
               </Link>
             </motion.div>
