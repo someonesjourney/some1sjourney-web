@@ -1,6 +1,6 @@
+import { PublicPortal } from "@/components/portal/PublicPortal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CombatContent } from "@/components/pages/CombatContent";
 import { getPageMeta, isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -21,5 +21,6 @@ export default async function CombatPage({
 }) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
-  return <CombatContent locale={localeParam as Locale} />;
+
+  return <PublicPortal locale={localeParam as Locale} page="combat" />;
 }

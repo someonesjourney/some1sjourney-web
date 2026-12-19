@@ -1,6 +1,6 @@
+import { PublicPortal } from "@/components/portal/PublicPortal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HowItWorksContent } from "@/components/pages/HowItWorksContent";
 import { getPageMeta, isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -21,5 +21,6 @@ export default async function HowItWorksPage({
 }) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
-  return <HowItWorksContent locale={localeParam as Locale} />;
+
+  return <PublicPortal locale={localeParam as Locale} page="how-it-works" />;
 }

@@ -1,6 +1,6 @@
+import { PublicPortal } from "@/components/portal/PublicPortal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GameHubContent } from "@/components/pages/GameHubContent";
 import { getPageMeta, isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -21,5 +21,6 @@ export default async function GameHubPage({
 }) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
-  return <GameHubContent locale={localeParam as Locale} />;
+
+  return <PublicPortal locale={localeParam as Locale} page="game-hub" />;
 }

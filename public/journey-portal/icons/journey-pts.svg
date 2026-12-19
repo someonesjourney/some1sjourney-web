@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="ptsTitle">
+<title id="ptsTitle">Someone’s Journey PTS</title>
+<defs>
+ <linearGradient id="edge" x1="0%" y1="68%" x2="100%" y2="58%">
+  <stop stop-color="#D053E4"/><stop offset=".19" stop-color="#FA9AED"/><stop offset=".38" stop-color="#F15CD0"/><stop offset=".58" stop-color="#D229B1"/><stop offset=".8" stop-color="#8858CF"/><stop offset=".9" stop-color="#BC9DFF"/><stop offset="1" stop-color="#694DD0"/>
+ </linearGradient>
+ <linearGradient id="rim" x1="7%" y1="0%" x2="83%" y2="100%">
+  <stop stop-color="#FFF1FF"/><stop offset=".25" stop-color="#B18BFA"/><stop offset=".48" stop-color="#C2C4FF"/><stop offset=".68" stop-color="#E8D9FF"/><stop offset=".84" stop-color="#FFA6E6"/><stop offset="1" stop-color="#FF83CB"/>
+ </linearGradient>
+ <linearGradient id="inner" x1="24%" y1="5%" x2="82%" y2="96%">
+  <stop stop-color="#996EE2"/><stop offset=".30" stop-color="#C0AFFF"/><stop offset=".51" stop-color="#D4C6FA"/><stop offset=".82" stop-color="#F6ADEB"/><stop offset="1" stop-color="#F388C8"/>
+ </linearGradient>
+ <radialGradient id="pearl" cx="27%" cy="24%" r="70%">
+  <stop stop-color="#FFFBFF" stop-opacity=".82"/><stop offset=".36" stop-color="#F3DEFF" stop-opacity=".35"/><stop offset="1" stop-color="#F8DBFF" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="recess" x1="3%" y1="0%" x2="90%" y2="100%">
+  <stop stop-color="#E5ABFF"/><stop offset=".35" stop-color="#8054DD"/><stop offset=".67" stop-color="#AD6EDB"/><stop offset="1" stop-color="#FFF0FD"/>
+ </linearGradient>
+ <linearGradient id="stamp" x1="4%" y1="0%" x2="86%" y2="100%">
+  <stop stop-color="#FFF7FF"/><stop offset=".44" stop-color="#ECE4FF"/><stop offset=".71" stop-color="#DABDF8"/><stop offset="1" stop-color="#F5B5EF"/>
+ </linearGradient>
+ <linearGradient id="light-swipe" x1="8%" y1="0%" x2="89%" y2="100%">
+  <stop stop-color="#FFF" stop-opacity="0"/><stop offset=".42" stop-color="#FFF" stop-opacity=".58"/><stop offset=".59" stop-color="#FFF" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="rim-light" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop stop-color="#FFF5FF" stop-opacity=".96"/><stop offset=".5" stop-color="#FFF5FF" stop-opacity=".10"/><stop offset=".78" stop-color="#FFF5FF" stop-opacity=".76"/><stop offset="1" stop-color="#FFF5FF" stop-opacity="0"/>
+ </linearGradient>
+ <clipPath id="pts-clip"><ellipse cx="128" cy="116" rx="110" ry="104"/></clipPath>
+ <path id="pts-mark" d="M117.98,52.99 118.58,50.26 121.6,47.82 125.53,46.3 130.36,46.0 135.79,47.52 138.81,49.65 139.72,51.17 139.72,55.12 136.1,63.63 130.66,69.41 128.25,70.32 120.39,61.5ZM83.55,96.16 96.23,87.95 108.31,81.57 125.53,75.79 132.78,75.79 143.34,78.53 159.65,86.13 174.45,95.25 163.88,93.12 154.22,92.51 146.06,94.34 141.84,97.98 138.81,106.19 134.89,127.78 129.15,180.06 122.81,127.47 119.79,109.54 116.17,97.07 113.14,94.34 107.41,92.82 98.05,93.12Z"/>
+</defs>
+<path d="M18 117C18 57 67 12 128 12s110 45 110 105v23c0 59-49 105-110 105S18 199 18 140z" fill="url(#edge)"/>
+<path d="M31 166c17 41 57 67 99 67 44 0 82-26 99-65" fill="none" stroke="#FFD1FC" stroke-opacity=".52" stroke-width="2"/>
+<ellipse cx="128" cy="116" rx="110" ry="104" fill="url(#rim)"/>
+<ellipse cx="128" cy="116" rx="91" ry="85" fill="url(#inner)" stroke="url(#recess)" stroke-width="6"/>
+<ellipse cx="128" cy="116" rx="87" ry="81" fill="url(#pearl)"/>
+<ellipse cx="128" cy="116" rx="99" ry="93" fill="none" stroke="url(#rim-light)" stroke-width="2"/>
+<path d="M38 93C48 50 87 20 128 20c23 0 45 7 63 21M63 184c18 16 42 25 65 25 29 0 53-10 72-30" fill="none" stroke="url(#rim-light)" stroke-width="3.8" stroke-linecap="round"/>
+<g clip-path="url(#pts-clip)" opacity=".84">
+ <path d="M1 79L133 5l35 2L6 113Zm13 57L211 15l17 11L13 153Z" fill="url(#light-swipe)"/>
+ <path d="M121 214L249 129l4 26-105 68Z" fill="url(#light-swipe)" opacity=".69"/>
+</g>
+<g transform="translate(6 5) scale(.95)">
+ <use href="#pts-mark" transform="translate(1.25 3)" fill="#8B58C6" stroke="#8B58C6" stroke-width="3.4" stroke-linejoin="round" opacity=".66"/>
+ <use href="#pts-mark" fill="url(#stamp)" stroke="#FFF0FF" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<path d="M64 46q1 11 4 14 3 3 14 4-11 1-14 4-3 3-4 14-1-11-4-14-3-3-14-4 11-1 14-4 3-3 4-14Z" fill="#FFF9FF"/>
+<circle cx="190" cy="170" r="2.2" fill="#FFF3FD" opacity=".78"/>
+</svg>

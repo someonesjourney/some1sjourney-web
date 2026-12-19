@@ -1,0 +1,888 @@
+{
+  "definitions": 64,
+  "artworks": 55,
+  "aliases": {
+    "migrants_strike": "forward_march",
+    "matrix_strike": "phase_slip",
+    "house_strike": "hearth_guard",
+    "instinct_strike": "radiant_discipline",
+    "trees_strike": "ambush_read",
+    "wish_strike": "unspent_wish",
+    "rage_strike": "rage_line",
+    "static_strike": "hollow_stand",
+    "last_stand_strike": "edge_dive"
+  },
+  "lookup": {
+    "forward_march": "forward_march",
+    "phase_slip": "phase_slip",
+    "hearth_guard": "hearth_guard",
+    "radiant_discipline": "radiant_discipline",
+    "ambush_read": "ambush_read",
+    "seal_lane": "seal_lane",
+    "greed_lunge": "greed_lunge",
+    "marked_shot": "marked_shot",
+    "rekindle": "rekindle",
+    "escalate": "escalate",
+    "unspent_wish": "unspent_wish",
+    "rage_line": "rage_line",
+    "hollow_stand": "hollow_stand",
+    "edge_dive": "edge_dive",
+    "migrant_damage_block": "migrant_damage_block",
+    "matrix_peek": "matrix_peek",
+    "house_self_protection": "house_self_protection",
+    "instinct_ultimate_block": "instinct_ultimate_block",
+    "trees_priority": "trees_priority",
+    "locks_freeze": "locks_freeze",
+    "sharks_risk": "sharks_risk",
+    "apples_halve": "apples_halve",
+    "burning_memory": "burning_memory",
+    "conflict_double": "conflict_double",
+    "wish_choice": "wish_choice",
+    "red_giant_rage": "red_giant_rage",
+    "collapse_halve": "collapse_halve",
+    "abyss_priority": "abyss_priority",
+    "influence_locks_ultimate_block": "influence_locks_ultimate_block",
+    "influence_sharks_sacrifice": "influence_sharks_sacrifice",
+    "influence_apples_first_hit": "influence_apples_first_hit",
+    "influence_burning_echo": "influence_burning_echo",
+    "influence_conflict_double": "influence_conflict_double",
+    "adaptive": "adaptive",
+    "wishbearer": "wishbearer",
+    "red_giant": "red_giant",
+    "voltage_bloom": "voltage_bloom",
+    "collapse_ego": "collapse_ego",
+    "abyss_eagle": "abyss_eagle",
+    "adaptive_disable": "adaptive_disable",
+    "wish_compression_all": "wish_compression_all",
+    "rage_wave": "rage_wave",
+    "static_drain": "static_drain",
+    "counter_heal": "counter_heal",
+    "last_stand_double_attack": "last_stand_double_attack",
+    "migrants_strike": "forward_march",
+    "matrix_strike": "phase_slip",
+    "house_strike": "hearth_guard",
+    "instinct_strike": "radiant_discipline",
+    "trees_strike": "ambush_read",
+    "plain_strike": "plain_strike",
+    "wish_strike": "unspent_wish",
+    "rage_strike": "rage_line",
+    "static_strike": "hollow_stand",
+    "last_stand_strike": "edge_dive",
+    "migrants_wave": "migrants_wave",
+    "matrix_wave": "matrix_wave",
+    "house_wave": "house_wave",
+    "instinct_wave": "instinct_wave",
+    "trees_wave": "trees_wave",
+    "plain_wave": "plain_wave",
+    "wish_wave": "wish_wave",
+    "static_wave": "static_wave",
+    "last_stand_wave": "last_stand_wave"
+  },
+  "skills": {
+    "forward_march": {
+      "id": "forward_march",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#f59e0b",
+      "en": "March of the Seeker",
+      "ar": "سير الباحث",
+      "card": "01",
+      "paths": [
+        "M5 25c5-2 10-3 16-3h5l-9 3c-5 2-9 4-12 6z",
+        "M11 6l8 4 7 3-5 4-9-7-4 2-3-1z",
+        "M20 10l8 3 4 4-7 5-4-1 5-4-7-2z",
+        "M5 20l4-5 7 1 4 3-5 3-4-3z"
+      ],
+      "nameSource": "app",
+      "designLabel": {
+        "ar": "خطوة المهاجر",
+        "en": "Forward March"
+      }
+    },
+    "phase_slip": {
+      "id": "phase_slip",
+      "kind": "active",
+      "tier": "special",
+      "color": "#8b5cf6",
+      "en": "Reality Slip",
+      "ar": "انزلاق الواقع",
+      "card": "02",
+      "paths": [
+        "M3 23C3 12 9 5 19 4L22 9C15 7 8 13 8 21l-5 2z",
+        "M33 13c0 11-6 18-16 19l-3-5c7 2 14-4 14-12l5-2z",
+        "M13 21l11-12-2 9h6l-13 10 3-7z"
+      ],
+      "nameSource": "app"
+    },
+    "hearth_guard": {
+      "id": "hearth_guard",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#22c55e",
+      "en": "Hearth Guard",
+      "ar": "حارس الموقد",
+      "card": "03",
+      "paths": [
+        "M3 16 18 4l15 12-3 4-12-10L6 20z",
+        "M8 21h5v8h10v-8h5v13H8z",
+        "M18 15c1 4 4 5 4 8a4 4 0 0 1-8 0c0-2 2-3 4-8z"
+      ],
+      "nameSource": "app"
+    },
+    "radiant_discipline": {
+      "id": "radiant_discipline",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#fbbf24",
+      "en": "Radiant Discipline",
+      "ar": "انضباط النور",
+      "card": "04",
+      "paths": [
+        "M18 3l5 15-5 15-5-15z",
+        "M4 14l7 3v2l-7 3zM32 14l-7 3v2l7 3z",
+        "M7 4l6 6-2 3-6-6zM29 4l2 3-6 6-2-3zM5 29l6-6 2 3-6 6zM31 29l-2 3-6-6 2-3z"
+      ],
+      "nameSource": "app"
+    },
+    "ambush_read": {
+      "id": "ambush_read",
+      "kind": "active",
+      "tier": "special",
+      "color": "#16a34a",
+      "en": "Shadow Ambush",
+      "ar": "كمين الظل",
+      "card": "05",
+      "paths": [
+        "M4 13 9 5l5 4 4-6 4 6 5-4 5 8-9-1-5 4-5-4z",
+        "M4 22q6-7 14-7t14 7q-6 7-14 7T4 22zm14-4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+        "M15 32h6v2h-6z"
+      ],
+      "nameSource": "app"
+    },
+    "seal_lane": {
+      "id": "seal_lane",
+      "kind": "active",
+      "tier": "special",
+      "color": "#6366f1",
+      "en": "Seal the Path",
+      "ar": "ختم المسلك",
+      "card": "06",
+      "paths": [
+        "M5 6h7v24H5zM24 6h7v24h-7z",
+        "M3 16h30v6H3z",
+        "M14 7h8l-4 6zM14 30l4-5 4 5z"
+      ],
+      "nameSource": "app"
+    },
+    "greed_lunge": {
+      "id": "greed_lunge",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#ef4444",
+      "en": "Greed's Lunge",
+      "ar": "اندفاع الطمع",
+      "card": null,
+      "paths": [
+        "M3 7l29 8-8 3-8-1-4-5-5 1z",
+        "M3 29l29-8-8-3-8 1-4 5-5-1z",
+        "M14 18l4-4 4 4-4 4z"
+      ],
+      "nameSource": "app"
+    },
+    "marked_shot": {
+      "id": "marked_shot",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#f97316",
+      "en": "Marked Shot",
+      "ar": "الطلقة المرصودة",
+      "card": null,
+      "paths": [
+        "M19 4c7 0 13 6 13 13h-4c0-5-4-9-9-9zM4 17C4 10 10 4 17 4v4c-5 0-9 4-9 9zM19 31v-4c5 0 9-4 9-9h4c0 7-6 13-13 13z",
+        "M4 27l16-14-2-3 11-2-2 11-3-2L8 31z"
+      ],
+      "nameSource": "app"
+    },
+    "rekindle": {
+      "id": "rekindle",
+      "kind": "active",
+      "tier": "special",
+      "color": "#ea580c",
+      "en": "Rekindle the Pain",
+      "ar": "إشعال الألم",
+      "card": null,
+      "paths": [
+        "M17 3c4 5 4 9 2 12 4-1 6-4 6-6 5 7 3 12-2 15-4 2-9 2-12-2-3-4-1-8 3-12 0 3 1 4 2 5 2-4 2-8 1-12z",
+        "M4 27l11 3 1 4-8-1zM32 27l-11 3-1 4 8-1z"
+      ],
+      "nameSource": "app"
+    },
+    "escalate": {
+      "id": "escalate",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#dc2626",
+      "en": "Escalation",
+      "ar": "تصعيد الصراع",
+      "card": null,
+      "paths": [
+        "M5 10 18 2l13 8v5L18 8 5 15z",
+        "M8 19l10-6 10 6v5l-10-6-10 6z",
+        "M11 28l7-4 7 4v5l-7-4-7 4z"
+      ],
+      "nameSource": "app"
+    },
+    "unspent_wish": {
+      "id": "unspent_wish",
+      "kind": "active",
+      "tier": "special",
+      "color": "#3b82f6",
+      "en": "Unspent Wish",
+      "ar": "أمنية محفوظة",
+      "card": null,
+      "paths": [
+        "M18 4l2.7 8 8.3 2.8-8.3 2.8L18 26l-2.7-8.4L7 14.8l8.3-2.8z",
+        "M4 16c1 9 7 14 13 14l-2 4C7 33 1 26 1 20zM32 16c-1 9-7 14-13 14l2 4c8-1 14-8 14-14z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "rage_line": {
+      "id": "rage_line",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#ef4444",
+      "en": "Line of Rage",
+      "ar": "خط الغضب",
+      "card": "12",
+      "paths": [
+        "M2 16h10l6-8 3 9h13l-11 5-3 7-5-10-5 4H2z",
+        "M8 8l6 1-3 4-5-2zM25 26l4-4 4 2-4 4z"
+      ],
+      "nameSource": "app"
+    },
+    "hollow_stand": {
+      "id": "hollow_stand",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#7c3aed",
+      "en": "Hollow Stand",
+      "ar": "الوقفة المجوفة",
+      "card": null,
+      "paths": [
+        "M18 3a15 15 0 0 0-15 15c0 7 4 11 9 14l2-4C9 26 7 23 7 18c0-6 5-11 11-11zm2 0v4c5 1 9 6 9 11 0 5-2 8-7 10l2 4c5-3 9-7 9-14A15 15 0 0 0 20 3z",
+        "M18 10l4 5-4 4-4-4zm-5 15 5-4 5 4 2 7-7-3-7 3z"
+      ],
+      "nameSource": "app"
+    },
+    "edge_dive": {
+      "id": "edge_dive",
+      "kind": "active",
+      "tier": "special",
+      "color": "#0ea5e9",
+      "en": "Edge Dive",
+      "ar": "غوص الحافة",
+      "card": null,
+      "paths": [
+        "M3 5c11-1 19 5 25 15l4 8-14 2 3-6C12 21 7 14 3 5zM26 22l-4-6-7-4 5 7z",
+        "M4 14l9 5 4 6-8-3zm5 13 7 2-4 4-6-1zM26 33l5-2 3 2-3 2z"
+      ],
+      "nameSource": "app"
+    },
+    "migrant_damage_block": {
+      "id": "migrant_damage_block",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#f59e0b",
+      "en": "Desert Bulwark",
+      "ar": "درع الصحراء",
+      "card": "01",
+      "paths": [
+        "M18 3 31 8v10c0 7-5 12-13 16C10 30 5 25 5 18V8zm0 4L9 11v7c0 5 3 9 9 13 6-4 9-8 9-13v-7z",
+        "M11 22c4-4 7-4 11-2-3 0-5 1-6 4l2 5-4-2zm10-10 4 5-7-2-5 1 4-5z"
+      ],
+      "nameSource": "app"
+    },
+    "matrix_peek": {
+      "id": "matrix_peek",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#8b5cf6",
+      "en": "Matrix Glimpse",
+      "ar": "لمحة المصفوفة",
+      "card": "02",
+      "paths": [
+        "M2 15C5 6 14 1 22 4c3 1 6 3 8 6-4-2-7-2-10-2 4-1 3-2 1-2C13 4 7 8 2 15z",
+        "M34 21c-3 9-12 14-20 11-3-1-6-3-8-6 4 2 7 2 10 2-4 1-3 2-1 2 8 2 14-2 19-9z",
+        "M5 18c3-3 8-7 13-7s10 4 13 7c-3 3-8 7-13 7s-10-4-13-7zm13-4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"
+      ],
+      "nameSource": "app",
+      "designLabel": {
+        "ar": "عين الدوّامة",
+        "en": "Matrix Peek"
+      }
+    },
+    "house_self_protection": {
+      "id": "house_self_protection",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#22c55e",
+      "en": "Warmth Ward",
+      "ar": "درع الدفء",
+      "card": "03",
+      "paths": [
+        "M18 3 31 8v10c0 7-5 12-13 16C10 30 5 25 5 18V8zm0 4L9 11v7c0 5 3 9 9 13 6-4 9-8 9-13v-7z",
+        "M10 19l8-7 8 7-2 2-2-2v7h-8v-7l-2 2zm7 2v4h2v-4z"
+      ],
+      "nameSource": "app"
+    },
+    "instinct_ultimate_block": {
+      "id": "instinct_ultimate_block",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#fbbf24",
+      "en": "Light's Refusal",
+      "ar": "رفض النور",
+      "card": "04",
+      "paths": [
+        "M18 3l3 7-3 4-3-4zM7 6l5 4-1 3-6-3zm22 0 2 4-6 3-1-3z",
+        "M4 16l8-3 6 3 6-3 8 3v5c0 5-5 10-14 13C9 31 4 26 4 21zm5 4v1c0 3 3 7 9 9 6-2 9-6 9-9v-1l-3-2-6 3-6-3z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "trees_priority": {
+      "id": "trees_priority",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#16a34a",
+      "en": "Forest Priority",
+      "ar": "أولوية الغابة",
+      "card": "05",
+      "paths": [
+        "M18 3 28 15h-5l9 10H4l9-10H8zm0 7-5 9h3v4h4v-4h3z",
+        "M15 27h6v6h-6zM3 29h8v3H3zm22 0h8v3h-8z"
+      ],
+      "nameSource": "app"
+    },
+    "locks_freeze": {
+      "id": "locks_freeze",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#6366f1",
+      "en": "Frozen Lock",
+      "ar": "قفل متجمد",
+      "card": "06",
+      "paths": [
+        "M10 15v-4a8 8 0 0 1 16 0v4h-4v-4a4 4 0 0 0-8 0v4z",
+        "M8 14h20l2 8-5 9H11l-5-9zm10 4a3 3 0 0 0-1.5 5.6L16 27h4l-.5-3.4A3 3 0 0 0 18 18z",
+        "M4 11l3 4-4 4-2-5zm28 0 3 4-2 4-4-4zm-8 21 3-5 4 1-3 5zm-16-4 4 1 2 4H9z"
+      ],
+      "nameSource": "app",
+      "designLabel": {
+        "ar": "قفل متجمّد",
+        "en": "Locks Freeze"
+      }
+    },
+    "sharks_risk": {
+      "id": "sharks_risk",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#ef4444",
+      "en": "Pearl Gambit",
+      "ar": "مقامرة اللؤلؤ",
+      "card": "07",
+      "paths": [
+        "M8 22c6-2 8-10 16-18-1 6 0 10 4 15-6-2-11-1-13 4z",
+        "M2 23c6 5 11-1 16-1s10 6 16 1v5c-6 5-11-1-16-1s-10 6-16 1z"
+      ],
+      "nameSource": "app"
+    },
+    "apples_halve": {
+      "id": "apples_halve",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#f97316",
+      "en": "Halved Blow",
+      "ar": "الضربة المُنصفة",
+      "card": "08",
+      "paths": [
+        "M16 10C9 6 3 11 4 19c1 9 5 14 12 12zm4 0c7-4 13 1 12 9-1 9-5 14-12 12z",
+        "M18 9c-2-2-3-4-2-7l3 1c0 2 0 4-1 6zm3-2c0-4 3-6 8-6-1 4-4 7-8 6z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "burning_memory": {
+      "id": "burning_memory",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#ea580c",
+      "en": "Burning Memory",
+      "ar": "ذاكرة مشتعلة",
+      "card": "09",
+      "paths": [
+        "M5 4h19l7 7v21H5zm4 4v20h18V13h-5V8z",
+        "M18 11c-1 4-5 6-5 10a5 5 0 0 0 10 0c0-3-3-6-5-10zm0 8c1 2 3 4 0 5-3 0-2-3 0-5z"
+      ],
+      "nameSource": "app"
+    },
+    "conflict_double": {
+      "id": "conflict_double",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#dc2626",
+      "en": "Cycle of Conflict",
+      "ar": "دائرة الصراع",
+      "card": "10",
+      "paths": [
+        "M3 6h10l10 10h-8L9 10H3zm0 8h7l8 8h-7l-4-4H3zm30 16H23L13 20h8l6 6h6zm0-8h-7l-8-8h7l4 4h4z"
+      ],
+      "nameSource": "app"
+    },
+    "wish_choice": {
+      "id": "wish_choice",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#3b82f6",
+      "en": "Wish Pact",
+      "ar": "ميثاق الأمنية",
+      "card": "11",
+      "paths": [
+        "M16 33V19c0-2-2-5-6-8l-2 3-4-8 9-1-1 3c3 2 5 4 6 7 1-3 3-5 6-7l2 3c-4 3-6 6-6 8v14z",
+        "M28 2l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"
+      ],
+      "nameSource": "app"
+    },
+    "red_giant_rage": {
+      "id": "red_giant_rage",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#ef4444",
+      "en": "Growing Rage",
+      "ar": "غضب متصاعد",
+      "card": "12",
+      "paths": [
+        "M18 3c5 5 8 10 7 15l4-4 2 7c2 7-3 12-13 12S3 28 5 22l2-8 4 5c1-6 4-9 7-16zm0 12-5 9 5 5 5-5z"
+      ],
+      "nameSource": "app"
+    },
+    "collapse_halve": {
+      "id": "collapse_halve",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#7c3aed",
+      "en": "Ego Fracture",
+      "ar": "تشقق الأنا",
+      "card": "14",
+      "paths": [
+        "M18 3 33 11l-8 5-7-4-3 2L3 10zM3 15l15 8 6-3-5-3-2 2-10-5zM33 16l-8 5 5 3 3-2zm0 11-15 7L3 26l5-3 10 6 9-5z"
+      ],
+      "nameSource": "app"
+    },
+    "abyss_priority": {
+      "id": "abyss_priority",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#0ea5e9",
+      "en": "Abyss Priority",
+      "ar": "أولوية الهاوية",
+      "card": "15",
+      "paths": [
+        "M4 25 9 16l8 2L31 5l-2 10-5 5 5-2-5 7-7 2-3 5-4-6z",
+        "M2 31h7l5 3H2zm21-2 11-6v10H19z"
+      ],
+      "nameSource": "app"
+    },
+    "influence_locks_ultimate_block": {
+      "id": "influence_locks_ultimate_block",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#6366f1",
+      "en": "Ultimate Seal",
+      "ar": "ختم النهائي",
+      "card": "06",
+      "paths": [
+        "M6 32V15a12 12 0 0 1 24 0v17zm5-5h14V15a7 7 0 0 0-14 0z",
+        "M3 17h30v5H3z"
+      ],
+      "nameSource": "app"
+    },
+    "influence_sharks_sacrifice": {
+      "id": "influence_sharks_sacrifice",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#ef4444",
+      "en": "Blood for Pearls",
+      "ar": "دم مقابل لؤلؤ",
+      "card": "07",
+      "paths": [
+        "M2 9c7-5 10-5 15-4l-5 3 1 4-6-2-2 4zM34 27c-7 5-10 5-15 4l5-3-1-4 6 2 2-4z",
+        "M19 8c3 6 8 10 7 15a8 8 0 1 1-16-2c1-4 6-9 9-13zm-5 14c0 3 2 4 4 4l-3-5z"
+      ],
+      "nameSource": "app"
+    },
+    "influence_apples_first_hit": {
+      "id": "influence_apples_first_hit",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#f97316",
+      "en": "First Apple",
+      "ar": "التفاحة الأولى",
+      "card": "08",
+      "paths": [
+        "M15 10C8 6 4 11 4 18c0 8 4 13 10 14v-6l-4 1-3-8 8-3zm5 21c6-1 11-7 12-13l-7 3-2 5-4 1z",
+        "M2 24 24 10l-3-3 13-2-5 12-3-4L4 28zm15-15c-1-3 0-6 3-7l1 2-2 5z"
+      ],
+      "nameSource": "app"
+    },
+    "influence_burning_echo": {
+      "id": "influence_burning_echo",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#ea580c",
+      "en": "Burning Echo",
+      "ar": "صدى مشتعل",
+      "card": "09",
+      "paths": [
+        "M3 22l12-5 8 5-3 9-11 2zm13 0-4 1 3 5 3-4z",
+        "M9 14c2-5 8-8 13-8l-3 3-7 5zm11 1c5-5 9-4 13-3l-4 2-6 4zm5 5c4-2 7-1 10 1l-4 2-4 1z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "influence_conflict_double": {
+      "id": "influence_conflict_double",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#dc2626",
+      "en": "Conflict Surge",
+      "ar": "موجة الصراع",
+      "card": "10",
+      "paths": [
+        "M3 12C8 4 18 3 25 10l3-4 5 12-12-2 3-3c-5-5-13-4-18 2zm30 12c-5 8-15 9-22 2l-3 4-5-12 12 2-3 3c5 5 13 4 18-2z"
+      ],
+      "nameSource": "app"
+    },
+    "adaptive": {
+      "id": "adaptive",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#6b7280",
+      "en": "Adaptive Flux",
+      "ar": "التكيّف المتقلب",
+      "card": null,
+      "paths": [
+        "M18 10a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z",
+        "M3 14V5h14l-5 5H8v4zm30 8v9H19l5-5h4v-4z"
+      ],
+      "nameSource": "app"
+    },
+    "wishbearer": {
+      "id": "wishbearer",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#3b82f6",
+      "en": "Wishbearer's Charge",
+      "ar": "شحنة حامل الأمنية",
+      "card": "11",
+      "paths": [
+        "M17 3C12 7 9 12 9 18c0 8 7 14 15 14 3 0 6-1 9-3-3 5-8 7-14 7C8 36 2 28 2 19 2 10 8 4 17 3z",
+        "M23 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "red_giant": {
+      "id": "red_giant",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#ef4444",
+      "en": "Red Giant's Fury",
+      "ar": "غضب المارد الأحمر",
+      "card": "12",
+      "paths": [
+        "M18 6a10 10 0 0 1 10 10H8A10 10 0 0 1 18 6zm-2-4h4v3h-4zM5 5l4 3-3 3-3-4zm22 3 4-3 2 2-3 4z",
+        "M3 20h30v4H3zm4 7h22l-3 4H10z"
+      ],
+      "nameSource": "app"
+    },
+    "voltage_bloom": {
+      "id": "voltage_bloom",
+      "kind": "passive",
+      "tier": "special",
+      "color": "#eab308",
+      "en": "Voltage Bloom",
+      "ar": "ازدهار الجهد",
+      "card": "13",
+      "paths": [
+        "M16 4h8l-6 11h8L13 34l3-14H9z",
+        "M3 8c6 0 9 4 8 8-5 0-9-3-8-8zm30 0c1 5-3 8-8 8 0-4 3-8 8-8zM2 23c6-1 10 0 12 5-5 4-10 2-12-5zm32 0c-2 7-7 9-12 5 2-5 6-6 12-5z"
+      ],
+      "nameSource": "app"
+    },
+    "collapse_ego": {
+      "id": "collapse_ego",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#7c3aed",
+      "en": "Ego Collapse",
+      "ar": "انهيار الأنا",
+      "card": "14",
+      "paths": [
+        "M18 3 30 9l3 9-6 10-9 5-9-5-6-10 3-9zm-8 9 2 8 6 5 6-5 2-8-8 4z",
+        "M13 9l5 3 5-3-5-2zM16 19l2-2 2 2-2 2z"
+      ],
+      "nameSource": "app"
+    },
+    "abyss_eagle": {
+      "id": "abyss_eagle",
+      "kind": "passive",
+      "tier": "standard",
+      "color": "#0ea5e9",
+      "en": "Abyss Eagle's Balance",
+      "ar": "توازن طائر الهاوية",
+      "card": "15",
+      "paths": [
+        "M2 6l10 5 6 6 6-6 10-5-3 10-9 8-4 8-4-8-9-8zm7 9 5 6 2 1-2-5zm18 0-5 2-2 5 2-1z",
+        "M18 7l5 4-5 4-5-4z"
+      ],
+      "nameSource": "app"
+    },
+    "adaptive_disable": {
+      "id": "adaptive_disable",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#6b7280",
+      "en": "Adaptive Lock",
+      "ar": "قفل التكيّف",
+      "card": null,
+      "paths": [
+        "M18 3 32 11 32 15 27 17 27 13 18 8 9 13 9 16 4 18 4 11Z M32 20 32 25 18 33 4 25 4 22 9 20 9 23 18 28 27 23 27 22Z",
+        "M3 23 31 10 33 14 5 27Z"
+      ],
+      "nameSource": "app"
+    },
+    "wish_compression_all": {
+      "id": "wish_compression_all",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#3b82f6",
+      "en": "Wish Compression",
+      "ar": "ضغط الأمنيات",
+      "card": "11",
+      "paths": [
+        "M18 8 20 14 26 18 20 20 18 27 16 20 10 18 16 15Z",
+        "M3 12 12 4 14 8 8 13 8 22 4 23Z M24 4 33 12 32 23 28 22 28 13 22 8Z M8 27 14 25 18 30 22 25 28 27 18 35Z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "rage_wave": {
+      "id": "rage_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#ef4444",
+      "en": "Wave of Rage",
+      "ar": "موجة الغضب",
+      "card": "12",
+      "paths": [
+        "M18 2l2 4h-4zm10 4-1 5-3-2zm6 9-4 2v-4zM8 6l4 3-3 2zM2 15l4-2v4z",
+        "M17 8a9 9 0 0 0-7 15l6-4-2-3 5-3-1-5zm4 0 2 7-4 3 2 3-4 5a9 9 0 0 0 4-18z",
+        "M2 22c6 7 12 10 18 9 5-1 9-3 14-9-2 8-7 12-14 13C10 36 5 31 2 22z"
+      ],
+      "nameSource": "app",
+      "designLabel": {
+        "ar": "موجة الغضب",
+        "en": "Rage Wave"
+      }
+    },
+    "static_drain": {
+      "id": "static_drain",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#eab308",
+      "en": "Static Drain",
+      "ar": "تفريغ الثابت",
+      "card": "13",
+      "paths": [
+        "M22 3 10 16 17 16 14 26 26 13 19 13Z",
+        "M4 19 8 19 10 28 26 28 28 19 32 19 29 33 7 33Z"
+      ],
+      "nameSource": "app"
+    },
+    "counter_heal": {
+      "id": "counter_heal",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#22c55e",
+      "en": "Counter Heal",
+      "ar": "الشفاء المرتد",
+      "card": null,
+      "paths": [
+        "M17 9C13 5 6 7 6 13c0 6 8 11 11 14 4-3 11-8 11-14 0-6-7-8-11-4ZM16 12h3v4h4v3h-4v4h-3v-4h-4v-3h4Z",
+        "M27 20 33 21 33 30 30 27C25 34 17 36 10 31l2-3c6 4 13 1 15-3l-3-1Z"
+      ],
+      "nameSource": "app"
+    },
+    "last_stand_double_attack": {
+      "id": "last_stand_double_attack",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#f59e0b",
+      "en": "Last Stand",
+      "ar": "الموقف الأخير",
+      "card": null,
+      "paths": [
+        "M3 29 15 10 12 9 21 5 21 16 18 14 9 30Z",
+        "M13 29 24 10 21 9 30 5 30 16 27 14 19 30Z",
+        "M3 32h26v3H3Z"
+      ],
+      "nameSource": "app",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "plain_strike": {
+      "id": "plain_strike",
+      "kind": "active",
+      "tier": "standard",
+      "color": "#6b7280",
+      "ar": "ضربة متزنة",
+      "en": "Plain Strike",
+      "card": null,
+      "paths": [
+        "M4 14h28v4H4zM18 20l7 11H11z",
+        "M7 20l4 8H3zM29 20l4 8h-8z"
+      ],
+      "nameSource": "review"
+    },
+    "migrants_wave": {
+      "id": "migrants_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#f59e0b",
+      "ar": "مدّ المهاجر",
+      "en": "Migrant’s Wave",
+      "card": "01",
+      "paths": [
+        "M22 10a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z",
+        "M2 27c7-8 14-15 25-11-8 0-11 5-14 9 6-4 14-7 21-3-6 0-10 3-14 7H2Z"
+      ],
+      "nameSource": "review"
+    },
+    "matrix_wave": {
+      "id": "matrix_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#8b5cf6",
+      "ar": "مدّ الدوّامة",
+      "en": "Matrix Wave",
+      "card": "02",
+      "paths": [
+        "M17 2C6 2 0 12 5 21c0-8 5-13 13-12l4 3-1-7Z",
+        "M32 10c6 10 0 20-10 21 7-4 9-10 4-17l-4-2 6-3Z",
+        "M16 34C5 34 0 25 5 19c1 7 7 10 14 6l2-4 3 6-4 6Z"
+      ],
+      "nameSource": "review",
+      "transform": "translate(1.25 1.25) scale(.93)"
+    },
+    "house_wave": {
+      "id": "house_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#22c55e",
+      "ar": "مدّ البيت",
+      "en": "House Wave",
+      "card": "03",
+      "paths": [
+        "M3 16 18 5 33 16 29 19 18 11 7 19Z",
+        "M8 18h5v9h-5Zm15 0h5v9h-5ZM20 15l-5 3v11h7V18Z",
+        "M3 30h30l-4 4H7Z"
+      ],
+      "nameSource": "review"
+    },
+    "instinct_wave": {
+      "id": "instinct_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#fbbf24",
+      "ar": "مدّ النور",
+      "en": "Instinct Wave",
+      "card": "04",
+      "paths": [
+        "M18 2 21 9 18 15 15 9Z M17 18h2l2 11h-6Z M18 34l5-3H13Z",
+        "M3 10c4 1 7 3 10 7-2 2-3 6-2 10C5 24 3 18 3 10ZM33 10c-4 1-7 3-10 7 2 2 3 6 2 10 6-3 8-9 8-17Z"
+      ],
+      "nameSource": "review"
+    },
+    "trees_wave": {
+      "id": "trees_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#16a34a",
+      "ar": "مدّ الأشجار",
+      "en": "Trees Wave",
+      "card": "05",
+      "paths": [
+        "M18 4 24 13 21 13 26 21 21 21 20 25h-4l-1-4h-5l5-8h-3Z M7 12l5 7H9l3 6H2l3-6H2Z M29 12l5 7h-3l3 6H24l3-6h-3Z",
+        "M2 30c5-1 10-2 15-1l-3 4c-4-1-8-1-12 0Zm18-2c4-1 9 0 14 2v3c-6-1-12-1-17 0Z"
+      ],
+      "nameSource": "review"
+    },
+    "plain_wave": {
+      "id": "plain_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#6b7280",
+      "ar": "موجة هادية",
+      "en": "Plain Wave",
+      "card": null,
+      "paths": [
+        "M3 14c6-5 11-5 16-1 4 3 8 3 14-2v5c-5 5-11 5-16 1-5-3-9-3-14 2Z",
+        "M3 23c6-5 11-5 16-1 4 3 8 3 14-2v5c-5 5-11 5-16 1-5-3-9-3-14 2Z"
+      ],
+      "nameSource": "review"
+    },
+    "wish_wave": {
+      "id": "wish_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#3b82f6",
+      "ar": "مدّ الأمنية",
+      "en": "Wish Wave",
+      "card": "11",
+      "paths": [
+        "M17 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M7 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z",
+        "M2 27c9 0 15-4 21-11 4-5 8-6 11-5-4 3-4 7-2 9-9 10-17 13-30 11Z"
+      ],
+      "nameSource": "review"
+    },
+    "static_wave": {
+      "id": "static_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#22c55e",
+      "ar": "مدّ الشحنة",
+      "en": "Static Wave",
+      "card": null,
+      "paths": [
+        "M3 20l8-9 5 7 7-10 3 3-10 15-5-7-5 6Z M21 25l8-12 5 5-3 7-3-3-4 6Z",
+        "M3 9h4l-3 6H2Z M25 28l6-4-1 6-5 3Z"
+      ],
+      "nameSource": "review"
+    },
+    "last_stand_wave": {
+      "id": "last_stand_wave",
+      "kind": "ultimate",
+      "tier": "ultimate",
+      "color": "#f59e0b",
+      "ar": "مدّ الصمود",
+      "en": "Last Stand Wave",
+      "card": null,
+      "paths": [
+        "M4 30h28l-3 4H7Z",
+        "M10 27c-5-7 1-13 4-17 0 5 2 7 4 7-1-6 3-12 8-14-2 5-1 9 1 12 3 5 3 9-1 12h-5c3-4 2-6-1-8-1 4-3 5-4 8Z"
+      ],
+      "nameSource": "review"
+    }
+  }
+}
