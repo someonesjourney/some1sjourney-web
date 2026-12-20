@@ -30,15 +30,15 @@ export function PublicPortal({ locale, page }: { locale: PortalLocale; page: Por
       {pageBackground ? <ParallaxBackground scene={pageBackground} priority variant="page" /> : null}
       <div dangerouslySetInnerHTML={{ __html: html }} />
       {page === "home" ? (
-        <Script type="module" src="/journey-portal/home.mjs" strategy="afterInteractive" />
+        <Script src="/journey-portal/home.mjs" strategy="afterInteractive" />
       ) : (
         <>
-          <Script type="module" src="/journey-portal/interior-controls.mjs" strategy="afterInteractive" />
-          <Script type="module" src="/journey-portal/interior-cards.mjs" strategy="afterInteractive" />
+          <Script src="/journey-portal/interior-controls.mjs" strategy="afterInteractive" />
+          <Script src="/journey-portal/interior-cards.mjs" strategy="afterInteractive" />
         </>
       )}
       {page === "accessories" && (
-        <Script type="module" src="/journey-portal/frames/app.mjs" strategy="afterInteractive" />
+        <Script type="module" crossOrigin="anonymous" src="/journey-portal/frames/app.mjs" strategy="afterInteractive" />
       )}
     </div>
   );

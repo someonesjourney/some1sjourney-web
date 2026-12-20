@@ -3,17 +3,18 @@ const MAX_Y = 14;
 const LERP = 0.16;
 const SCALE = 1.08;
 
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const coarsePointer = matchMedia("(pointer: coarse)");
 
 const layers = new Map();
 let pointerX = 0;
 let pointerY = 0;
 let raf = 0;
 let watching = false;
+let mouseActive = false;
 
 function motionEnabled() {
-  return finePointer.matches && !reduceMotion.matches;
+  return !reduceMotion.matches;
 }
 
 function ensureLayer(root) {
@@ -33,8 +34,8 @@ function ensureLayer(root) {
 }
 
 function applyTransform(layer) {
-  const x = motionEnabled() ? layer.x : 0;
-  const y = motionEnabled() ? layer.y : 0;
+  const x = motionEnabled() && mouseActive ? layer.x : 0;
+  const y = motionEnabled() && mouseActive ? layer.y : 0;
   layer.shift.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${SCALE})`;
 }
 
@@ -50,7 +51,7 @@ function scan() {
 
 function tick() {
   raf = 0;
-  if (!motionEnabled()) {
+  if (!motionEnabled() || !mouseActive) {
     layers.forEach((layer) => {
       layer.x = 0;
       layer.y = 0;
@@ -88,21 +89,31 @@ const observer = new IntersectionObserver(
       const layer = layers.get(entry.target);
       if (!layer) continue;
       layer.visible = entry.isIntersecting;
-      layer.shift.style.willChange = entry.isIntersecting && motionEnabled() ? "transform" : "auto";
+      const keepAlive = layer.root.classList.contains("journey-photo--hero") || layer.root.classList.contains("journey-photo--page");
+      layer.shift.style.willChange = (keepAlive || entry.isIntersecting) && motionEnabled() ? "transform" : "auto";
     }
     requestTick();
   },
-  { rootMargin: "80px 0px", threshold: 0.01 },
+  { rootMargin: "120px 0px", threshold: 0.01 },
 );
 
+function isMousePointer(event) {
+  const type = event.pointerType;
+  if (type === "touch") return false;
+  if (type === "mouse" || type === "pen") return true;
+  return !coarsePointer.matches;
+}
+
 function onPointerMove(event) {
-  if (!motionEnabled() || event.pointerType === "touch") return;
+  if (!motionEnabled() || !isMousePointer(event)) return;
+  mouseActive = true;
   pointerX = event.clientX / window.innerWidth - 0.5;
   pointerY = event.clientY / window.innerHeight - 0.5;
   requestTick();
 }
 
 function resetPointer() {
+  mouseActive = false;
   pointerX = 0;
   pointerY = 0;
   requestTick();
@@ -111,10 +122,12 @@ function resetPointer() {
 function syncMotionMode() {
   document.documentElement.classList.toggle("journey-parallax-static", !motionEnabled());
   layers.forEach((layer) => {
-    layer.shift.style.willChange = layer.visible && motionEnabled() ? "transform" : "auto";
+    const keepAlive = layer.root.classList.contains("journey-photo--hero") || layer.root.classList.contains("journey-photo--page");
+    layer.shift.style.willChange = (keepAlive || layer.visible) && motionEnabled() ? "transform" : "auto";
     if (!motionEnabled()) {
       layer.x = 0;
       layer.y = 0;
+      mouseActive = false;
     }
     applyTransform(layer);
   });
@@ -131,8 +144,8 @@ function start() {
   document.addEventListener("pointermove", onPointerMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", resetPointer);
   window.addEventListener("blur", resetPointer);
-  finePointer.addEventListener("change", syncMotionMode);
   reduceMotion.addEventListener("change", syncMotionMode);
+  coarsePointer.addEventListener("change", syncMotionMode);
   const mutations = new MutationObserver(() => scan());
   mutations.observe(document.documentElement, { childList: true, subtree: true });
 }

@@ -113,7 +113,7 @@ export default async function LocaleLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
-            <Script type="module" src="/journey-portal/parallax-bg.mjs" strategy="afterInteractive" />
+            <Script src="/journey-portal/parallax-bg.mjs" strategy="afterInteractive" />
           </AuthProvider>
         </LocaleProvider>
       </body>

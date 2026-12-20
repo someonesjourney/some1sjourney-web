@@ -112,6 +112,7 @@ body {
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  background: #0a0a12;
 }
 .journey-photo--page {
   position: fixed;
@@ -130,6 +131,11 @@ body {
   inset: -6%;
   transform: translate3d(0, 0, 0) scale(1.08);
   transform-origin: center;
+  backface-visibility: hidden;
+}
+.journey-photo--hero .journey-photo-shift,
+.journey-photo--page .journey-photo-shift {
+  will-change: transform;
 }
 .journey-photo-shift picture,
 .journey-photo-shift img {

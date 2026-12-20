@@ -38,5 +38,6 @@ export function photoLayerHtml(
   const variant = options.variant ?? "section";
   const loading = priority ? "eager" : "lazy";
   const fetchPriority = priority ? "high" : "low";
-  return `<div class="journey-photo journey-photo--${variant}" data-parallax-bg data-scene="${scene}" aria-hidden="true"><div class="journey-photo-shift"><picture><source type="image/avif" srcset="${backgroundSrcSet(scene, "avif")}" sizes="100vw"><source type="image/webp" srcset="${backgroundSrcSet(scene, "webp")}" sizes="100vw"><img src="${backgroundFallbackSrc(scene)}" srcset="${backgroundSrcSet(scene, "jpg")}" sizes="100vw" alt="" width="3840" height="2160" decoding="async" loading="${loading}" fetchpriority="${fetchPriority}"></picture></div><div class="journey-photo-shade"></div></div>`;
+  const decoding = priority ? "sync" : "async";
+  return `<div class="journey-photo journey-photo--${variant}" data-parallax-bg data-scene="${scene}" aria-hidden="true"><div class="journey-photo-shift"><picture><source type="image/avif" srcset="${backgroundSrcSet(scene, "avif")}" sizes="100vw"><source type="image/webp" srcset="${backgroundSrcSet(scene, "webp")}" sizes="100vw"><img src="${backgroundFallbackSrc(scene)}" srcset="${backgroundSrcSet(scene, "jpg")}" sizes="100vw" alt="" width="3840" height="2160" decoding="${decoding}" loading="${loading}" fetchpriority="${fetchPriority}"></picture></div><div class="journey-photo-shade"></div></div>`;
 }

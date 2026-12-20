@@ -33,7 +33,7 @@ export function ParallaxBackground({
             alt=""
             width={3840}
             height={2160}
-            decoding="async"
+            decoding={priority ? "sync" : "async"}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "low"}
           />

@@ -1,3 +1,4 @@
+const pointerOK=matchMedia('(hover: hover) and (pointer: fine)'),noPointerMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const waveCards=[...document.querySelectorAll('img.is-interior-card')];
 const visibleWaveCards=new Set();let nearestWaveCard=null,waveMove=0,wavePointer=null;
 waveCards.forEach((img,i)=>{

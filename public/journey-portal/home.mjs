@@ -4,7 +4,7 @@ const buttons=[...document.querySelectorAll('[data-layer]')];
 const txt=[...document.querySelectorAll('[data-en]')];txt.forEach(el=>el.dataset.ar=el.textContent);
 let current=0,english=document.documentElement.lang==='en';
 const lead=document.getElementById('lead'),reveal=document.getElementById('reveal');
-const motion=matchMedia('(prefers-reduced-motion: reduce)'),stationFrame=document.querySelector('.stage-frame'),stationCaption=document.querySelector('#stage figcaption'),stationPlayback=document.getElementById('station-playback'),hero=document.querySelector('.hero');
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),pointerOK=matchMedia('(hover: hover) and (pointer: fine)'),noPointerMotion=matchMedia('(prefers-reduced-motion: reduce)'),stationFrame=document.querySelector('.stage-frame'),stationCaption=document.querySelector('#stage figcaption'),stationPlayback=document.getElementById('station-playback'),hero=document.querySelector('.hero');
 const stationImages=new Map();let isHeroVisible=false,pauseOverride=null,stationMotion=[],hold=0,sequence=0,hasEntered=false;
 function preloadStation(i){
  if(!stationImages.has(i)){
