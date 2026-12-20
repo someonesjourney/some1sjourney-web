@@ -1,0 +1,17 @@
+/* Cover topic selector. No hard boxes; light follows the pointer. */
+.journey-portal--home .quick{position:relative;isolation:isolate;border-block:1px solid rgba(195,173,225,.12);background:rgba(16,13,24,.94)}
+.journey-portal--home .quick [data-priority]{--priority-rgb:193,165,255;--priority-x:50%;position:relative;isolation:isolate;text-decoration:none;overflow:visible;color:#f5edf9;transition:color .25s,text-shadow .25s;min-height:51px}
+.journey-portal--home .quick [data-priority="discover"],.journey-portal--home [data-priority-highlight="discover"]{--priority-rgb:199,157,255}
+.journey-portal--home .quick [data-priority="identities"],.journey-portal--home [data-priority-highlight="identities"]{--priority-rgb:241,194,106}
+.journey-portal--home .quick [data-priority="play"],.journey-portal--home [data-priority-highlight="play"]{--priority-rgb:111,212,242}
+.journey-portal--home .quick [data-priority="season"],.journey-portal--home [data-priority-highlight="season"]{--priority-rgb:242,150,117}
+.journey-portal--home .quick [data-priority]::before{content:"";position:absolute;inset:-10px -6px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at var(--priority-x) 50%,rgba(var(--priority-rgb),.24),rgba(var(--priority-rgb),.06) 46%,transparent 72%);opacity:0;transition:opacity .28s}
+.journey-portal--home .quick [data-priority]::after{content:"";position:absolute;bottom:0;left:15%;right:15%;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(var(--priority-rgb),.95),transparent);box-shadow:0 0 12px rgba(var(--priority-rgb),.55);opacity:0;transform:scaleX(.38);transition:opacity .27s,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.journey-portal--home .quick [data-priority]:is(:hover,:focus-visible,[aria-pressed="true"]){color:rgb(var(--priority-rgb));text-shadow:0 0 16px rgba(var(--priority-rgb),.65);text-decoration:none}
+.journey-portal--home .quick [data-priority]:is(:hover,:focus-visible,[aria-pressed="true"])::before{opacity:1}
+.journey-portal--home .quick [data-priority]:is(:hover,:focus-visible,[aria-pressed="true"])::after{opacity:1;transform:scaleX(1)}
+.journey-portal--home section[data-priority-highlight] h2{color:rgb(var(--priority-rgb));text-shadow:0 0 30px rgba(var(--priority-rgb),.23);transition:color .3s,text-shadow .3s}
+.journey-portal--home .priority-app-entry{display:inline-flex;position:relative;align-items:center;width:max-content;max-width:100%;min-height:42px;margin:4px 0 13px;padding:9px 16px;border-radius:7px;border:1px solid rgba(var(--priority-rgb),.32);background:linear-gradient(110deg,rgba(var(--priority-rgb),.14),rgba(var(--priority-rgb),.035));color:rgb(var(--priority-rgb));font-size:.86rem;font-weight:700;transition:background .2s,box-shadow .2s}
+.journey-portal--home .priority-app-entry:hover{background:rgba(var(--priority-rgb),.17);box-shadow:0 0 18px rgba(var(--priority-rgb),.22)}
+@media(max-width:780px){.journey-portal--home .quick [data-priority]{min-height:48px;font-size:.74rem;padding:7px 4px}.journey-portal--home .priority-app-entry{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.journey-portal--home .quick [data-priority],.journey-portal--home .quick [data-priority]::before,.journey-portal--home .quick [data-priority]::after,.journey-portal--home section[data-priority-highlight] h2{transition:none}}

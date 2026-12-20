@@ -50,11 +50,12 @@ export function decoratePortalHtml(page: string, html: string) {
     .replace('</span><bdi class="roman" id="roman">', '</a><bdi class="roman" id="roman">');
   next = next.replace(/<button class="showcase" type="button" data-pick="([012])">([\s\S]*?)<\/button>/g,
     (_, pick, body) => `<a class="showcase" href="/app/card/${String(Number(pick) * 5 + 1).padStart(2, "0")}">${body}</a>`);
+  // Keep the cover's four topics on this page; the promoted chapter has its own app entry.
   next = next.replace(/<div class="quick"[^>]*>[\s\S]*?<\/div><\/div>/, block =>
-    block.replace('href="#discovery"', 'href="/app/personality-quiz-intro"')
-      .replace('href="#identities"', 'href="/app/library"')
-      .replace('href="#compete-evolve"', 'href="/app/gaming"')
-      .replace('href="#season-one"', 'href="/app/"'));
+    block.replace('href="#discovery"', 'href="#discovery" data-priority="discover"')
+      .replace('href="#identities"', 'href="#identities" data-priority="identities"')
+      .replace('href="#compete-evolve"', 'href="#compete-evolve" data-priority="play"')
+      .replace('href="#season-one"', 'href="#season-one" data-priority="season"'));
 
   for (const section of HOME_SECTIONS) {
     next = insertAfterOpenTag(next, section.open, photoLayerHtml(section.scene, { variant: "section" }));

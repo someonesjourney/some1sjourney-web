@@ -30,7 +30,11 @@ export function PublicPortal({ locale, page }: { locale: PortalLocale; page: Por
       {pageBackground ? <ParallaxBackground scene={pageBackground} priority variant="page" /> : null}
       <div dangerouslySetInnerHTML={{ __html: html }} />
       {page === "home" ? (
-        <Script src="/journey-portal/home.mjs?v=cover-app-links-1" strategy="afterInteractive" />
+        <>
+          <Script src="/journey-portal/home.mjs?v=cover-app-links-1" strategy="afterInteractive" />
+          <Script src="/journey-portal/section-priority-v1.mjs" strategy="afterInteractive" />
+          <link rel="stylesheet" href="/journey-portal/section-priority-v1.css" />
+        </>
       ) : (
         <>
           <Script src="/journey-portal/interior-controls.mjs" strategy="afterInteractive" />
