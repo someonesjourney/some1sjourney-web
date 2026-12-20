@@ -43,6 +43,19 @@ export function decoratePortalHtml(page: string, html: string) {
     `<figure class="scene" aria-hidden="true">${photoLayerHtml("raven", { priority: true, variant: "hero" })}</figure>`,
   );
 
+  // The public cover opens the actual in-app card, not a duplicate preview.
+  next = next
+    .replace('<div class="stage-frame">', '<a class="stage-frame" id="station-app-link" href="/app/card/01">')
+    .replace('</div><figcaption><span class="card-name" id="card-name"', '</a><figcaption><a href="/app/card/01" class="card-name" id="card-name"')
+    .replace('</span><bdi class="roman" id="roman">', '</a><bdi class="roman" id="roman">');
+  next = next.replace(/<button class="showcase" type="button" data-pick="([012])">([\s\S]*?)<\/button>/g,
+    (_, pick, body) => `<a class="showcase" href="/app/card/${String(Number(pick) * 5 + 1).padStart(2, "0")}">${body}</a>`);
+  next = next.replace(/<div class="quick"[^>]*>[\s\S]*?<\/div><\/div>/, block =>
+    block.replace('href="#discovery"', 'href="/app/personality-quiz-intro"')
+      .replace('href="#identities"', 'href="/app/library"')
+      .replace('href="#compete-evolve"', 'href="/app/gaming"')
+      .replace('href="#season-one"', 'href="/app/"'));
+
   for (const section of HOME_SECTIONS) {
     next = insertAfterOpenTag(next, section.open, photoLayerHtml(section.scene, { variant: "section" }));
   }

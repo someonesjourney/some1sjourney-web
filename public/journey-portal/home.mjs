@@ -17,7 +17,12 @@ function syncStation(announce=false){
  const [src,en,ar,roman]=stations[current];
  if(lead.getAttribute('src')!==src)lead.src=src;
  lead.alt=english?en:ar;
- document.getElementById('card-name').textContent=en;
+ const cardPath='/app/card/'+String(current+1).padStart(2,'0');
+ const cardLink=document.getElementById('station-app-link'),cardName=document.getElementById('card-name');
+ cardLink.href=cardPath;
+ cardLink.setAttribute('aria-label',english?'Open '+en+' in the app':'افتح '+en+' داخل التطبيق');
+ cardName.href=cardPath;
+ cardName.textContent=en;
  document.getElementById('roman').textContent=roman+' / XV';
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Math.floor(current/5))));
  if(announce)document.getElementById('announcement').textContent=(english?en:ar)+'، '+roman+' / XV';
@@ -60,15 +65,17 @@ async function showStation(index,{manual=false,entry=false}={}){
  queueStation();
 }
 function pauseForSelection(){pauseOverride=false;announcePlayback();clearTimeout(hold);}
+stationFrame.addEventListener('pointerenter',()=>{clearTimeout(hold);});
+stationFrame.addEventListener('pointerleave',queueStation);
+stationFrame.addEventListener('focus',()=>{clearTimeout(hold);});
+stationFrame.addEventListener('blur',queueStation);
+syncStation();
 stationPlayback.hidden=false;
 announcePlayback();preloadStation(1);
 stationPlayback.addEventListener('click',()=>{pauseOverride=!playbackEnabled();announcePlayback();queueStation();});
 buttons.forEach((b,i)=>b.addEventListener('click',()=>{pauseForSelection();showStation(i*5,{manual:true});}));
 reveal.addEventListener('click',()=>{pauseForSelection();showStation((current+1)%stations.length,{manual:true});});
-document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
- const i=Number(b.dataset.pick);pauseForSelection();showStation(i*5,{manual:true});
- buttons[i].focus({preventScroll:true});hero.scrollIntoView({behavior:motion.matches?'instant':'smooth'});
-}));
+
 const heroVis=new IntersectionObserver(([e])=>{
  isHeroVisible=e.isIntersecting;
  if(isHeroVisible&&!hasEntered){hasEntered=true;if(!motion.matches){showStation(current,{entry:true});return;}}

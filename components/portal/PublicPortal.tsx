@@ -17,7 +17,7 @@ export function PublicPortal({ locale, page }: { locale: PortalLocale; page: Por
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={`journey-portal journey-portal--${page}${scene ? " has-photo" : ""}`}
     >
-      <link rel="stylesheet" href="/journey-portal/portal-css.css" />
+      <link rel="stylesheet" href="/journey-portal/portal-css.css?v=cover-app-links-1" />
       {page === "home" ? (
         <link
           rel="preload"
@@ -30,7 +30,7 @@ export function PublicPortal({ locale, page }: { locale: PortalLocale; page: Por
       {pageBackground ? <ParallaxBackground scene={pageBackground} priority variant="page" /> : null}
       <div dangerouslySetInnerHTML={{ __html: html }} />
       {page === "home" ? (
-        <Script src="/journey-portal/home.mjs" strategy="afterInteractive" />
+        <Script src="/journey-portal/home.mjs?v=cover-app-links-1" strategy="afterInteractive" />
       ) : (
         <>
           <Script src="/journey-portal/interior-controls.mjs" strategy="afterInteractive" />
