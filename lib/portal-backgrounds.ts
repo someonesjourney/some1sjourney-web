@@ -12,7 +12,7 @@ const HOME_SECTIONS: Array<{ open: string; scene: BackgroundScene }> = [
   { open: '<section class="chapter shell scroll" id="compete-evolve">', scene: "community" },
   { open: '<section class="chapter shell economy">', scene: "marketplace" },
   { open: '<section class="chapter shell scroll" id="season-one">', scene: "phases" },
-  { open: '<section class="chapter shell scroll" id="evolution">', scene: "phases" },
+  { open: '<section class="chapter shell scroll" id="evolution">', scene: "lost" },
   { open: '<section class="chapter shell scroll" id="early-access">', scene: "raven" },
 ];
 
