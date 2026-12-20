@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { BackgroundScene } from "@/lib/backgrounds";
 import { GradientBackground } from "./GradientBackground";
 
 type LegalPageLayoutProps = {
@@ -6,6 +7,7 @@ type LegalPageLayoutProps = {
   description: string;
   children: ReactNode;
   updatedAt?: string;
+  scene?: BackgroundScene;
 };
 
 export function LegalPageLayout({
@@ -13,10 +15,11 @@ export function LegalPageLayout({
   description,
   children,
   updatedAt = "June 2025",
+  scene = "faq",
 }: LegalPageLayoutProps) {
   return (
-    <div className="relative overflow-hidden">
-      <GradientBackground />
+    <div className="relative overflow-hidden journey-native-photo">
+      <GradientBackground scene={scene} />
       <article className="relative mx-auto max-w-3xl px-6 py-24 md:py-32">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
           Legal

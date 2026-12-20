@@ -108,12 +108,86 @@ body {
   background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
 }
 
+.journey-photo {
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.journey-photo--page {
+  position: fixed;
+  inset: 0;
+}
+.journey-photo--section,
+.journey-photo--hero {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+}
+.journey-photo-shift {
+  position: absolute;
+  inset: -6%;
+  transform: translate3d(0, 0, 0) scale(1.08);
+  transform-origin: center;
+}
+.journey-photo-shift picture,
+.journey-photo-shift img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+.journey-photo-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 18, 0.58) 0%, rgba(10, 10, 18, 0.42) 38%, rgba(10, 10, 18, 0.72) 100%),
+    radial-gradient(ellipse at 50% 40%, rgba(10, 10, 18, 0.18), rgba(10, 10, 18, 0.55) 78%);
+}
+[dir="rtl"] .journey-photo-shade {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 18, 0.58) 0%, rgba(10, 10, 18, 0.42) 38%, rgba(10, 10, 18, 0.72) 100%),
+    radial-gradient(ellipse at 50% 40%, rgba(10, 10, 18, 0.18), rgba(10, 10, 18, 0.55) 78%);
+}
+.journey-photo--hero .journey-photo-shade {
+  background:
+    linear-gradient(to left, rgba(10, 10, 18, 0.9) 4%, rgba(10, 10, 18, 0.72) 34%, rgba(10, 10, 18, 0.28) 68%, rgba(10, 10, 18, 0.5) 100%),
+    linear-gradient(0deg, rgba(10, 10, 18, 0.78), transparent 46%);
+}
+[dir="ltr"] .journey-photo--hero .journey-photo-shade {
+  background:
+    linear-gradient(to right, rgba(10, 10, 18, 0.9) 4%, rgba(10, 10, 18, 0.72) 34%, rgba(10, 10, 18, 0.28) 68%, rgba(10, 10, 18, 0.5) 100%),
+    linear-gradient(0deg, rgba(10, 10, 18, 0.78), transparent 46%);
+}
+@media (max-width: 780px) {
+  .journey-photo--hero .journey-photo-shade,
+  [dir="ltr"] .journey-photo--hero .journey-photo-shade {
+    background: linear-gradient(180deg, rgba(10, 10, 18, 0.82) 0%, rgba(10, 10, 18, 0.55) 42%, rgba(10, 10, 18, 0.88) 100%);
+  }
+}
+.journey-native-photo {
+  position: relative;
+  isolation: isolate;
+}
+.journey-native-photo > :not(.journey-photo):not(.gradient-orb):not(.pointer-events-none) {
+  position: relative;
+  z-index: 1;
+}
+
 
 /* Journey design bridge: the native header, account, and purchases keep their real controls. */
 .journey-native-body { --journey-header-height:64px; --background:#100e17; --background-secondary:#161320; --surface:#1d1829; --surface-light:#2b243a; --foreground:#fbf5ff; --muted:#d0c6da; --muted-dark:#a79bb8; --accent:#aa8cdd; --accent-light:#cdb3f3; --gold:#dbcbef; --gold-light:#f0e4ff; --border:#d6bcff30; --border-gold:#dac2ff57; }
 .journey-native-body > main:has(> .journey-portal) { padding-block-start:calc(var(--journey-header-height) + env(safe-area-inset-top, 0px) + 1px); }
-.journey-portal { min-width:0; color:#fbf5ff; background:#110e18; }
+.journey-portal { min-width:0; color:#fbf5ff; background:#110e18; position:relative; }
+.journey-portal.has-photo { background:transparent; }
+.journey-portal.has-photo > .portal-body,
+.journey-portal.has-photo > .page-wrap,
+.journey-portal.has-photo > div:not(.journey-photo) { position:relative; z-index:1; }
 .journey-portal img,.journey-portal video { max-width:100%; }
+.journey-portal .journey-photo img { max-width:none; }
 .journey-portal a:focus-visible,.journey-portal button:focus-visible,.journey-portal summary:focus-visible { outline:2px solid #cdb3f3; outline-offset:3px; }
 .journey-portal .page-wrap { min-width:0; }
 @media (max-width: 767px) { .journey-native-body { --journey-header-height:56px; } }

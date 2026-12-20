@@ -1,4 +1,5 @@
 import { PortalNavigation } from "@/components/portal/PortalNavigation";
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -112,6 +113,7 @@ export default async function LocaleLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
+            <Script type="module" src="/journey-portal/parallax-bg.mjs" strategy="afterInteractive" />
           </AuthProvider>
         </LocaleProvider>
       </body>

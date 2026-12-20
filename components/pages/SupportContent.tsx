@@ -12,6 +12,7 @@ export function SupportContent({ locale }: { locale: Locale }) {
       label={page.label}
       title={page.title}
       description={page.description}
+      scene="faq"
     >
       <ScrollReveal>
         <div className="rounded-2xl border border-border bg-surface/50 p-6">

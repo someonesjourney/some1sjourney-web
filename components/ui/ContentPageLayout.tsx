@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { BackgroundScene } from "@/lib/backgrounds";
 import { GradientBackground } from "./GradientBackground";
 
 type ContentPageLayoutProps = {
@@ -8,6 +9,7 @@ type ContentPageLayoutProps = {
   description?: string;
   children: ReactNode;
   size?: "default" | "wide";
+  scene?: BackgroundScene;
 };
 
 export function ContentPageLayout({
@@ -16,12 +18,13 @@ export function ContentPageLayout({
   description,
   children,
   size = "default",
+  scene,
 }: ContentPageLayoutProps) {
   const maxWidth = size === "wide" ? "max-w-6xl" : "max-w-4xl";
 
   return (
-    <div className="relative overflow-hidden">
-      <GradientBackground />
+    <div className="relative overflow-hidden journey-native-photo">
+      <GradientBackground scene={scene} />
       <div className={`relative mx-auto ${maxWidth} px-6 py-24 md:py-32`}>
         {label ? (
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">

@@ -14,6 +14,7 @@ export function DownloadContent({ locale }: { locale: Locale }) {
       label={page.label}
       title={page.title}
       description={page.description}
+      scene="raven"
     >
       <div className="space-y-8">
         {page.steps.map((step, index) => (

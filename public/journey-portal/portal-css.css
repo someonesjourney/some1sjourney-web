@@ -288,10 +288,11 @@
 @media(min-width:781px){#discovery .ed-discover>div:first-child{grid-column:2;grid-row:1}#discovery .discovery-visual{grid-column:1;grid-row:1}}
 
 /* Show the finished art edge to edge, without reconstructing any card layers. */
-.hero .scene{display:none}
+.hero .scene{display:block;width:100%;inset:0}
 .hero{background:radial-gradient(ellipse at 27% 48%,#33253c 0%,#161127 34%,#0a0a12 75%)}
-.hero:after{background:none}
+.hero:after{background:linear-gradient(to left,#0a0a12d9 4%,#0a0a12a8 32%,#0a0a1240 68%,#0a0a1270 100%),linear-gradient(0deg,#0a0a12c7,transparent 46%)}
 [dir=ltr] .hero{background:radial-gradient(ellipse at 73% 48%,#33253c 0%,#161127 34%,#0a0a12 75%)}
+[dir=ltr] .hero:after{transform:none;background:linear-gradient(to right,#0a0a12d9 4%,#0a0a12a8 32%,#0a0a1240 68%,#0a0a1270 100%),linear-gradient(0deg,#0a0a12c7,transparent 46%)}
 .original-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;width:min(100%,490px);margin:auto;padding:7px 0}
 .original-pair .original-art:nth-child(2){transform:translateY(10px)}
 .original-art{display:block;position:relative}
@@ -322,7 +323,7 @@
 .wallet-compare dd{margin:3px 0 0;color:var(--muted);max-width:53ch}
 .wallet-shared{border-inline-start:2px solid #d8bdd8;padding-inline-start:11px;color:#f1e8ef!important;margin-top:17px!important}
 @media(max-width:780px){
- .hero:after,[dir=ltr] .hero:after{background:linear-gradient(180deg,#0a0a1220,#0a0a12aa 75%,#0a0a12f8)}
+ .hero:after,[dir=ltr] .hero:after{background:linear-gradient(180deg,#0a0a12d1,#0a0a12aa 55%,#0a0a12f0)}
  .discovery-visual .ed-media>img,.world-visual img{aspect-ratio:auto;object-fit:contain}
  .discovery-visual .ed-media{width:min(58vw,205px)}
  .original-pair{gap:8px;max-width:380px}
@@ -728,6 +729,19 @@ img.card-in-motion.card-pointer-near{transition-duration:185ms}
 @media(max-width:960px){.skill-index-grid,.skill-lab[data-size="64"] .skill-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:690px){.skill-index-grid,.skill-lab[data-size="64"] .skill-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.skill-lab[data-size="64"] .skill-index-grid{grid-template-columns:1fr}}
+
+/* Photographic section layers sit behind the existing dark overlays. */
+.hero,.archive,#what-is,#discovery,#path-beyond,#identities,#print-gallery,#tribes,#memories,#compete-evolve,.economy,#season-one,#evolution,#early-access{
+ position:relative;isolation:isolate
+}
+.hero>.hero-inner,.archive>:not(.journey-photo),#what-is>:not(.journey-photo),#discovery>:not(.journey-photo),#path-beyond>:not(.journey-photo),#identities>:not(.journey-photo),#print-gallery>:not(.journey-photo),#tribes>:not(.journey-photo),#memories>:not(.journey-photo),#compete-evolve>:not(.journey-photo),.economy>:not(.journey-photo),#season-one>:not(.journey-photo),#evolution>:not(.journey-photo),#early-access>:not(.journey-photo){
+ position:relative;z-index:1
+}
+#discovery{background:linear-gradient(112deg,#101018d9 0%,#12111cc4 53%,#0a0a11e0 100%)}
+#identities{background:radial-gradient(ellipse at 50% 0,#1d1728c7 0%,#0e0d17d1 42%,#0a0a11e0 72%)}
+#print-gallery{background:radial-gradient(ellipse at 29% 45%,#3b17204d 0%,#0a0a11b8 62%)}
+#season-one:before{background:radial-gradient(ellipse at 27% 24%,#703e5450,transparent 57%),#120f1ab8}
+.journey-portal.has-photo,:scope.has-photo,:scope.has-photo .portal-body{background:transparent}
 
 .frame-room{--ice:#d1bcF4}
 .frame-intro{padding-bottom:20px}

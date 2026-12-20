@@ -1,3 +1,4 @@
+import { ParallaxBackground } from "@/components/ui/ParallaxBackground";
 import type { Locale } from "@/lib/i18n";
 
 const tiers = [
@@ -47,8 +48,9 @@ export function PackagesContent({
   ).filter((section) => !focus || section.key === focus);
 
   return (
-    <div dir={isArabic ? "rtl" : "ltr"} className="journey-portal journey-portal--packages">
+    <div dir={isArabic ? "rtl" : "ltr"} className="journey-portal journey-portal--packages has-photo">
       <link rel="stylesheet" href="/journey-portal/portal-css.css" />
+      <ParallaxBackground scene="marketplace" priority variant="page" />
       <div className="shell page-wrap" aria-labelledby="page-title">
         <header className="page-intro simple">
           <div>
