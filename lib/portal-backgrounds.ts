@@ -43,13 +43,13 @@ export function decoratePortalHtml(page: string, html: string) {
     `<figure class="scene" aria-hidden="true">${photoLayerHtml("raven", { priority: true, variant: "hero" })}</figure>`,
   );
 
-  // The public cover opens the actual in-app card, not a duplicate preview.
+  // The public cover opens app home, including normal sign-in flow for guests.
   next = next
-    .replace('<div class="stage-frame">', '<a class="stage-frame" id="station-app-link" href="/app/card/01">')
-    .replace('</div><figcaption><span class="card-name" id="card-name"', '</a><figcaption><a href="/app/card/01" class="card-name" id="card-name"')
+    .replace('<div class="stage-frame">', '<a class="stage-frame" id="station-app-link" href="/app">')
+    .replace('</div><figcaption><span class="card-name" id="card-name"', '</a><figcaption><a href="/app" class="card-name" id="card-name"')
     .replace('</span><bdi class="roman" id="roman">', '</a><bdi class="roman" id="roman">');
   next = next.replace(/<button class="showcase" type="button" data-pick="([012])">([\s\S]*?)<\/button>/g,
-    (_, pick, body) => `<a class="showcase" href="/app/card/${String(Number(pick) * 5 + 1).padStart(2, "0")}">${body}</a>`);
+    (_, _pick, body) => `<a class="showcase" href="/app">${body}</a>`);
   // Keep the cover's four topics on this page; the promoted chapter has its own app entry.
   next = next.replace(/<div class="quick"[^>]*>[\s\S]*?<\/div><\/div>/, block =>
     block.replace('href="#discovery"', 'href="#discovery" data-priority="discover"')

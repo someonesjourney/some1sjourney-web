@@ -17,10 +17,10 @@ function syncStation(announce=false){
  const [src,en,ar,roman]=stations[current];
  if(lead.getAttribute('src')!==src)lead.src=src;
  lead.alt=english?en:ar;
- const cardPath='/app/card/'+String(current+1).padStart(2,'0');
+ const cardPath='/app';
  const cardLink=document.getElementById('station-app-link'),cardName=document.getElementById('card-name');
  cardLink.href=cardPath;
- cardLink.setAttribute('aria-label',english?'Open '+en+' in the app':'افتح '+en+' داخل التطبيق');
+ cardLink.setAttribute('aria-label',english?'Enter your journey':'ادخل عالم الرحلة');
  cardName.href=cardPath;
  cardName.textContent=en;
  document.getElementById('roman').textContent=roman+' / XV';
