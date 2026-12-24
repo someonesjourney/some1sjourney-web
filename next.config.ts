@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      // Exact radio asset rewrites; no dynamic upstream URLs.
+      {"source":"/journey-fm-media/yellow-chair.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080759/JourneyFM_0700_The_Yellow_Chair_ee91zf.mp3"},
+      {"source":"/journey-fm-media/between-signals.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080724/FM_D01_00_bfijar.mp3"},
+      {"source":"/journey-fm-media/who-are-you.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080718/FM_D01_01_pll3d2.mp3"},
+      {"source":"/journey-fm-media/unsent-messages.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080711/FM_D01_02_w0xyn9.mp3"},
+      {"source":"/journey-fm-media/first-episode.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1781314560/Some1sJourney_FM_Intro_with_Ep1_1_ujgipu.mp3"},
       {
         source: "/app",
         destination: "/app/index.html",
