@@ -1,4 +1,9 @@
 /* Season 1 journey intro polish — scoped to live intro frame only */
+/* Isolate scene parallax layers from full-page layout work during scroll */
+[data-sj-scene] {
+  contain: layout paint style;
+}
+
 [data-testid="journey-intro-frame"] {
   --intro-gold: #f5bb52;
   --intro-gold-dim: rgba(245, 187, 82, 0.32);
