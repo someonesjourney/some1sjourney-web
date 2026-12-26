@@ -71,13 +71,6 @@ export async function generateMetadata({
       icon: content.assets.logo,
       apple: content.assets.logo,
     },
-    alternates: {
-      canonical: `${SITE_URL}/${locale}`,
-      languages: {
-        en: `${SITE_URL}/en`,
-        ar: `${SITE_URL}/ar`,
-      },
-    },
   };
 }
 

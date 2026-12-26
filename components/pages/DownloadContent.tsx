@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { CTAButton, ContentPageLayout } from "@/components/ui/ContentPageLayout";
-import { QRAccessPanel } from "@/components/ui/QRAccessPanel";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { getCta, getSiteContent, getStoreUrl, type Locale } from "@/lib/i18n";
+import { getCta, getSiteContent, type Locale } from "@/lib/i18n";
 
 export function DownloadContent({ locale }: { locale: Locale }) {
   const page = getSiteContent(locale).download;
+  const playCta = getCta(locale, "enterWorld");
   const primaryCta = getCta(locale, page.primaryCta);
   const secondaryCta = getCta(locale, page.secondaryCta);
 
@@ -31,19 +31,9 @@ export function DownloadContent({ locale }: { locale: Locale }) {
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {step.description}
                   </p>
-                  {step.storeLinks ? (
-                    <div className="mt-4 flex flex-wrap gap-3">
-                      {step.storeLinks.map((link) => (
-                        <a
-                          key={link.label}
-                          href={getStoreUrl(locale, link.key)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-full border border-border px-4 py-2 text-sm text-foreground transition hover:border-border-gold hover:text-gold"
-                        >
-                          {link.label}
-                        </a>
-                      ))}
+                  {index === 0 ? (
+                    <div className="mt-4">
+                      <CTAButton href={playCta.href}>{playCta.label}</CTAButton>
                     </div>
                   ) : null}
                 </div>
@@ -54,12 +44,6 @@ export function DownloadContent({ locale }: { locale: Locale }) {
       </div>
 
       <ScrollReveal delay={0.2}>
-        <div className="mt-12">
-          <QRAccessPanel />
-        </div>
-      </ScrollReveal>
-
-      <ScrollReveal delay={0.25}>
         <div className="mt-12 rounded-2xl border border-dashed border-border bg-surface/20 p-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-dark">
             {page.nativeStores.label}

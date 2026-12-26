@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DownloadContent } from "@/components/pages/DownloadContent";
-import { getPageMeta, isLocale, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
+import { buildLocalePageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -10,8 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) return {};
-  const meta = getPageMeta(localeParam, "download");
-  return { title: meta.title, description: meta.description };
+  return buildLocalePageMetadata(localeParam as Locale, "/download", "download");
 }
 
 export default async function DownloadPage({

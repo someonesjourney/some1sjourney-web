@@ -158,7 +158,7 @@ export const arContent: SiteContent = {
       download: {
         title: "ادخل إلى رحلتك",
         description:
-          "ثبّت Expo Go، امسح رمز QR، وابدأ رحلتك في Some1sJourney.",
+          "العب Some1sJourney في المتصفح على /app، أو أضِف التجربة إلى شاشة البداية للوصول بملء الشاشة.",
       },
       privacy: {
         title: "سياسة الخصوصية",
@@ -179,6 +179,25 @@ export const arContent: SiteContent = {
         title: "ملف الهوية",
         description:
           "اعرض هويتك في Some1sJourney وقبيلتك وذكرياتك وتطوّرك على الويب.",
+      },
+      icons: {
+        title: "أيقونات الكروت",
+        description:
+          "تصفّح أيقونات الكروت والمراجع البصرية في Some1sJourney.",
+      },
+      pages: {
+        title: "صفحات الرحلة",
+        description:
+          "استكشف مراجع التخطيط والصفحات لتجربة Some1sJourney.",
+      },
+      accessories: {
+        title: "الإكسسوارات",
+        description:
+          "شاهد تصاميم الإكسسوارات والمقتنيات من عالم Some1sJourney.",
+      },
+      packages: {
+        title: "باقات PTS وCoins",
+        description: "استكشف باقات PTS وCoins في Some1sJourney.",
       },
     },
     sitemapRoutes: [
@@ -855,25 +874,22 @@ export const arContent: SiteContent = {
     label: "الوصول المبكر",
     title: "ادخل إلى رحلتك",
     description:
-      "رحلتك تبدأ في التطبيق. ثبّت Expo Go، امسح الرمز، وادخل إلى العالم.",
+      "العب من المتصفح على هاتفك الآن، أو أضِف Some1sJourney إلى الشاشة الرئيسية للوصول السريع.",
     steps: [
       {
-        title: "ثبّت Expo Go",
-        description: "حمّل Expo Go على iPhone أو جهاز Android.",
-        storeLinks: [
-          { label: "App Store", key: "ios" },
-          { label: "Google Play", key: "android" },
-        ],
+        title: "العب في المتصفح",
+        description:
+          "افتح Some1sJourney على /app من Safari أو Chrome على هذا الجهاز — لا حاجة لمسح رمز.",
       },
       {
-        title: "امسح رمز QR",
+        title: "iPhone: إضافة إلى الشاشة الرئيسية",
         description:
-          "افتح Expo Go وامسح الرمز أدناه لتشغيل Some1sJourney.",
+          "في Safari، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». ستحصل على أيقونة بملء الشاشة تفتح /app كتطبيق مثبّت.",
       },
       {
-        title: "ابدأ رحلتك",
+        title: "Android: التثبيت من المتصفح",
         description:
-          "أجب عن أسئلتك الأولى، واحصل على هويتك، وانضم إلى قبيلتك.",
+          "في Chrome (أو من قائمة المتصفح)، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» لتثبيت Some1sJourney على جهازك.",
       },
     ],
     nativeStores: {
@@ -882,8 +898,8 @@ export const arContent: SiteContent = {
         "ستظهر هنا روابط التحميل من App Store وGoogle Play عند إطلاق Some1sJourney خارج الوصول المبكر.",
       placeholders: ["App Store", "Google Play"],
     },
-    primaryCta: "troubleshooting",
-    secondaryCta: "learnHowItWorks",
+    primaryCta: "enterWorld",
+    secondaryCta: "troubleshooting",
   },
 
   privacy: {
@@ -1020,9 +1036,9 @@ export const arContent: SiteContent = {
         ],
       },
       {
-        title: "دعم الوصول المبكر",
+        title: "البدء على هاتفك",
         description:
-          "الوصول المبكر يعمل عبر Expo Go. ثبّت التطبيق، وامسح رمز QR في صفحة التحميل، وستُفتح رحلتك مباشرة.",
+          "العب على /app من المتصفح، أو اتبع صفحة التحميل لإضافة Some1sJourney إلى الشاشة الرئيسية على iPhone أو Android.",
         linkKey: "goToDownload",
       },
     ],
@@ -1033,29 +1049,29 @@ export const arContent: SiteContent = {
     label: "الهوية",
     loading: {
       title: "جاري تحميل الهوية…",
-      description: "جاري جلب ملفك من عالم Some1sJourney المشترك.",
+      description: "جاري تحميل ملفك من Some1sJourney.",
     },
     unconfigured: {
-      title: "الخادم غير متصل",
+      title: "الملفات غير متاحة",
       description:
-        "أضف NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY (نفس مشروع Expo) لتحميل الملفات الحقيقية.",
+        "تسجيل الدخول للملفات غير متاح على هذا الموقع بعد. يمكنك فتح الرحلة في المتصفح.",
       downloadLabel: "افتح التطبيق على الويب",
     },
     empty: {
-      title: "سجّل الدخول أو أدخل معرّف الرحلة",
+      title: "سجّل الدخول أو ابحث عن ملف",
       description:
-        "استخدم نفس حساب Supabase كما في تطبيق Expo، أو أدخل UUID المستخدم لعرض هويته العامة.",
-      inputLabel: "معرّف المستخدم (UUID)",
+        "استخدم نفس الحساب الذي تستخدمه في تطبيق الرحلة، أو أدخل معرّف ملف عام لعرض هوية شخص آخر.",
+      inputLabel: "معرّف الملف",
       inputPlaceholder: "مثال: 550e8400-e29b-41d4-a716-446655440000",
       submitLabel: "عرض الملف",
       divider: "أو ابحث بالمعرّف",
     },
     auth: {
-      title: "حساب موحّد",
+      title: "حساب واحد",
       description:
-        "سجّل الدخول أو أنشئ حسابًا — نفس البريد وكلمة المرور تعمل على الموقع وفي تطبيق Expo.",
+        "سجّل الدخول أو أنشئ حسابًا — نفس البريد وكلمة المرور تعمل على هذا الموقع وفي تطبيق الرحلة على /app.",
       firstTimeAppHint:
-        "بعد إنشاء الحساب هنا، افتح التطبيق وسجّل الدخول بنفس البيانات لأول مرة.",
+        "بعد إنشاء الحساب هنا، افتح /app وسجّل الدخول بنفس البيانات لأول مرة.",
       signInTab: "تسجيل الدخول",
       signUpTab: "إنشاء حساب",
       emailLabel: "البريد الإلكتروني",
@@ -1076,7 +1092,7 @@ export const arContent: SiteContent = {
       genericError: "فشلت المصادقة. حاول مرة أخرى.",
       fixErrors: "صحّح الأخطاء قبل المتابعة.",
       loading: "جاري العمل…",
-      unconfigured: "Supabase غير مُعدّ على هذا الموقع بعد.",
+      unconfigured: "تسجيل الدخول غير متاح على هذا الموقع بعد.",
       passwordRules: {
         length: "8 أحرف على الأقل",
         letter: "حرف واحد على الأقل",

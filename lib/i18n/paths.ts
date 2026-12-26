@@ -8,6 +8,9 @@ export function localizeHref(locale: Locale, href: string): string {
     href.startsWith("exp://") ||
     href.startsWith("/app")
   ) {
+    if (locale === "ar" && !href.includes("lang=")) {
+      return href.includes("?") ? `${href}&lang=ar` : `${href}?lang=ar`;
+    }
     return href;
   }
 

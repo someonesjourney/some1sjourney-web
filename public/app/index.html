@@ -4,7 +4,36 @@
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>Some1sJourney</title>
+    <title>Some1's Journey</title>
+    <meta
+      name="description"
+      content="Enter the Some1sJourney identity world — play in your browser, discover your tribe, and walk your path."
+    />
+    <meta property="og:title" content="Some1's Journey" />
+    <meta
+      property="og:description"
+      content="Enter the Some1sJourney identity world — play in your browser, discover your tribe, and walk your path."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://some1sjourney.com/app" />
+    <meta property="og:image" content="https://some1sjourney.com/images/journey-hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://some1sjourney.com/images/journey-hero.png" />
+    <link rel="manifest" href="/app/manifest.json" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("language")) return;
+          var lang = null;
+          var params = new URLSearchParams(location.search);
+          var hinted = params.get("lang");
+          if (hinted === "ar" || hinted === "en") lang = hinted;
+          else if (document.referrer && /\/ar(\/|$|\?)/.test(document.referrer)) lang = "ar";
+          else if ((navigator.language || "").toLowerCase().startsWith("ar")) lang = "ar";
+          if (lang) localStorage.setItem("language", lang);
+        } catch (e) {}
+      })();
+    </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -23,7 +52,21 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/app/favicon.ico" /></head>
+    <style id="journey-mobile-tap-targets">
+      @media (pointer: coarse) {
+        #root div[role="button"][aria-label*="Slide"],
+        #root div[role="button"][aria-label*="شرائحة"] {
+          min-width: 44px !important;
+          min-height: 44px !important;
+          box-sizing: border-box !important;
+        }
+        #root div[role="button"] {
+          touch-action: manipulation;
+        }
+      }
+    </style>
+    <link rel="icon" href="/app/favicon.ico" />
+  </head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -32,7 +75,7 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/journey-fm.js?v=20261224-1" defer></script>
-  <script src="/app/_expo/static/js/web/entry-journey-fm-20261224.js" defer></script>
-</body>
+    <script src="/app/journey-fm.js?v=20261224-1" defer></script>
+    <script src="/app/_expo/static/js/web/entry-journey-fm-20261224.js" defer></script>
+  </body>
 </html>

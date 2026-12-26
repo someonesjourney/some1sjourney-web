@@ -1,0 +1,16 @@
+{
+  "name": "Some1's Journey",
+  "short_name": "Some1's Journey",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "background_color": "#100e17",
+  "theme_color": "#100e17",
+  "icons": [
+    {
+      "src": "/app/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { ProfileContent } from "@/components/pages/ProfileContent";
 import { getPageMeta, isLocale, localizeHref, type Locale } from "@/lib/i18n";
+import { buildLocalePageMetadata } from "@/lib/page-metadata";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getUserProfile } from "@/lib/user-profile";
@@ -20,17 +21,20 @@ export async function generateMetadata({
   const { userId } = await searchParams;
   const meta = getPageMeta(localeParam, "profile");
 
+  const base = buildLocalePageMetadata(localeParam as Locale, "/profile", "profile");
+
   if (userId) {
     const result = await getUserProfile(userId, localeParam);
     if (result.status === "found") {
       return {
+        ...base,
         title: `${result.profile.name} — ${meta.title}`,
         description: result.profile.identityCard?.archetype ?? meta.description,
       };
     }
   }
 
-  return { title: meta.title, description: meta.description };
+  return base;
 }
 
 export default async function ProfilePage({

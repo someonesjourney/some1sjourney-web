@@ -186,6 +186,11 @@ body {
 
 /* Journey design bridge: the native header, account, and purchases keep their real controls. */
 .journey-native-body { --journey-header-height:64px; --background:#100e17; --background-secondary:#161320; --surface:#1d1829; --surface-light:#2b243a; --foreground:#fbf5ff; --muted:#d0c6da; --muted-dark:#a79bb8; --accent:#aa8cdd; --accent-light:#cdb3f3; --gold:#dbcbef; --gold-light:#f0e4ff; --border:#d6bcff30; --border-gold:#dac2ff57; }
+/* Fixed parallax backdrops sit at z-index 0; keep footer above them on inner pages. */
+.journey-native-body > footer {
+  position: relative;
+  z-index: 2;
+}
 .journey-native-body > main:has(> .journey-portal) { padding-block-start:calc(var(--journey-header-height) + env(safe-area-inset-top, 0px) + 1px); }
 .journey-portal { min-width:0; color:#fbf5ff; background:#110e18; position:relative; }
 .journey-portal.has-photo { background:transparent; }

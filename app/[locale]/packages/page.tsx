@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PackagesContent } from "@/components/pages/PackagesContent";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { buildLocalePageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -10,9 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return locale === "ar"
-    ? { title: "باقات PTS وCoins", description: "استكشف باقات PTS وCoins في Some1sJourney." }
-    : { title: "PTS and Coins Packages", description: "Explore PTS and Coins package references for Some1sJourney." };
+  return buildLocalePageMetadata(locale as Locale, "/packages", "packages");
 }
 
 export default async function PackagesPage({

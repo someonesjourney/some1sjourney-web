@@ -48,7 +48,11 @@ export type PageMetaKey =
   | "privacy"
   | "terms"
   | "support"
-  | "profile";
+  | "profile"
+  | "icons"
+  | "pages"
+  | "accessories"
+  | "packages";
 
 export type GuideSlideCardLayout = "single" | "duel" | "fan";
 
