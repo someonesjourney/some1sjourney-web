@@ -8,6 +8,17 @@
   var rootObs = null;
   var wiredFrame = null;
   var routePoll = null;
+  var teardownTimer = null;
+
+  function hasLoggedInShell() {
+    return !!document.querySelector('[data-testid="app-player-header"]');
+  }
+
+  /** In-tab Journey replay keeps header chrome; full polish breaks layout there. */
+  function shouldApplyPolishChrome() {
+    if (hasLoggedInShell() && !isIntroRoute()) return false;
+    return true;
+  }
 
   function lang() {
     try {
@@ -212,6 +223,10 @@
   }
 
   function teardownIntroPolish() {
+    if (teardownTimer) {
+      window.clearTimeout(teardownTimer);
+      teardownTimer = null;
+    }
     removeMobileNav();
     document.body.classList.remove("journey-intro-active");
     if (wiredFrame && wiredFrame.__journeyIntroCleanup) {
@@ -234,12 +249,26 @@
 
   function onRootMutation() {
     if (document.getElementById("journey-intro-dots")) {
+      if (teardownTimer) {
+        window.clearTimeout(teardownTimer);
+        teardownTimer = null;
+      }
       scan();
+      if (!rootObs && shouldWatchForIntro()) startRootWatcher();
       return;
     }
-    if (wiredFrame || document.getElementById("journey-intro-nav-mobile")) {
-      teardownIntroPolish();
-    }
+    if (!wiredFrame && !document.getElementById("journey-intro-nav-mobile")) return;
+    if (teardownTimer) return;
+    teardownTimer = window.setTimeout(function () {
+      teardownTimer = null;
+      if (document.getElementById("journey-intro-dots")) {
+        scan();
+        return;
+      }
+      if (wiredFrame || document.getElementById("journey-intro-nav-mobile")) {
+        teardownIntroPolish();
+      }
+    }, 280);
   }
 
   function startRootWatcher() {
@@ -253,6 +282,7 @@
   function wireFrame(frame) {
     if (frame.__journeyIntroPolish) return;
     if (!frame.querySelector("#journey-intro-dots")) return;
+    if (!shouldApplyPolishChrome()) return;
 
     frame.__journeyIntroPolish = true;
     wiredFrame = frame;
