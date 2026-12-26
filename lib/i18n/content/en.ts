@@ -919,6 +919,13 @@ export const enContent: SiteContent = {
         ],
       },
       {
+        title: "Children",
+        paragraphs: [
+          "We do not knowingly collect personal data from children under 14.",
+          "A parent or legal guardian can contact support to ask us to delete a minor's data.",
+        ],
+      },
+      {
         title: "Your control",
         paragraphs: ["This is your identity. You remain in control of it."],
         list: [
@@ -949,6 +956,16 @@ export const enContent: SiteContent = {
           "You are responsible for your account and activity",
           "You will not attempt to harm, disrupt, or exploit the world or its members",
           "You will engage with others in good faith",
+        ],
+      },
+      {
+        title: "Age and eligibility",
+        paragraphs: [
+          "You can play Some1sJourney from age 14.",
+        ],
+        list: [
+          "If you are under 18, purchases need a parent or legal guardian's consent. This includes in-game items, coins, and packages.",
+          "Wallets, NFT ownership, and NFT trading are only for users aged 18 or older.",
         ],
       },
       {
