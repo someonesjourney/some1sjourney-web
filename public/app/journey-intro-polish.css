@@ -91,7 +91,7 @@ html:has(#journey-intro-dots) {
   pointer-events: none;
 }
 
-html[dir="rtl"] #journey-intro-nav-mobile {
+#journey-intro-nav-mobile[dir="rtl"] {
   direction: rtl;
 }
 
@@ -138,8 +138,8 @@ html[dir="rtl"] #journey-intro-nav-mobile {
   }
 }
 
-/* Extra bottom room on mobile so chips/text are not covered */
-html:has(#journey-intro-nav-mobile) #root {
+/* Extra bottom room on mobile so chips/text are not covered (intro only) */
+body.journey-intro-active #root {
   padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -274,7 +274,7 @@ html:has(#journey-intro-nav-mobile) #root {
   letter-spacing: 0.02em;
 }
 
-html[dir="rtl"] #journey-intro-cta > div {
+body.journey-intro-active [dir="rtl"] #journey-intro-cta > div {
   flex-direction: row-reverse !important;
 }
 
