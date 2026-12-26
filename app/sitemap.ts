@@ -16,5 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  entries.push({
+    url: `${SITE_URL}/app`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  });
+
   return entries;
 }

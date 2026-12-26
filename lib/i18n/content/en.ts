@@ -158,7 +158,7 @@ export const enContent: SiteContent = {
       download: {
         title: "Enter Your Journey",
         description:
-          "Install Expo Go, scan the QR code, and begin your journey in Some1sJourney.",
+          "Play Some1sJourney in your browser at /app, or add it to your home screen for a full-screen experience.",
       },
       privacy: {
         title: "Privacy Policy",
@@ -179,6 +179,26 @@ export const enContent: SiteContent = {
         title: "Identity Profile",
         description:
           "View your Some1sJourney identity, tribe, memories, and evolution on the web.",
+      },
+      icons: {
+        title: "Card Icons",
+        description:
+          "Browse the icon artwork and visual references for Some1sJourney cards.",
+      },
+      pages: {
+        title: "Journey Pages",
+        description:
+          "Explore layout and page references for the Some1sJourney experience.",
+      },
+      accessories: {
+        title: "Accessories",
+        description:
+          "See accessory designs and collectibles from the Some1sJourney world.",
+      },
+      packages: {
+        title: "PTS and Coins Packages",
+        description:
+          "Explore PTS and Coins package references for Some1sJourney.",
       },
     },
     sitemapRoutes: [
@@ -854,25 +874,22 @@ export const enContent: SiteContent = {
     label: "Early Access",
     title: "Enter Your Journey",
     description:
-      "Your journey begins in the app. Install Expo Go, scan the code, and step into the world.",
+      "Play in your browser on this phone, or add Some1sJourney to your home screen for quick access.",
     steps: [
       {
-        title: "Install Expo Go",
-        description: "Download Expo Go on your iPhone or Android device.",
-        storeLinks: [
-          { label: "App Store", key: "ios" as const },
-          { label: "Google Play", key: "android" as const },
-        ],
+        title: "Play in your browser",
+        description:
+          "Open Some1sJourney at /app in Safari or Chrome on this device — no scan code needed.",
       },
       {
-        title: "Scan the QR Code",
+        title: "iPhone: Add to Home Screen",
         description:
-          "Open Expo Go and scan the code below to launch Some1sJourney.",
+          "In Safari, tap Share, then Add to Home Screen. You will get a full-screen icon that opens /app like an installed app.",
       },
       {
-        title: "Start Your Journey",
+        title: "Android: Install from your browser",
         description:
-          "Answer your first questions, receive your identity, and join your tribe.",
+          "In Chrome (or your browser menu), choose Install app or Add to Home screen to pin Some1sJourney on your device.",
       },
     ],
     nativeStores: {
@@ -881,8 +898,8 @@ export const enContent: SiteContent = {
         "Native App Store and Google Play downloads will appear here when Some1sJourney launches outside early access.",
       placeholders: ["App Store", "Google Play"],
     },
-    primaryCta: "troubleshooting" as const,
-    secondaryCta: "learnHowItWorks" as const,
+    primaryCta: "enterWorld" as const,
+    secondaryCta: "troubleshooting" as const,
   },
 
   privacy: {
@@ -1019,9 +1036,9 @@ export const enContent: SiteContent = {
         ],
       },
       {
-        title: "Early access support",
+        title: "Getting started on your phone",
         description:
-          "Early access runs through Expo Go. Install the app, scan the QR code on our download page, and your journey will open directly.",
+          "Play at /app in your browser, or follow the download page to add Some1sJourney to your home screen on iPhone or Android.",
         linkKey: "goToDownload" as const,
       },
     ],
@@ -1032,29 +1049,29 @@ export const enContent: SiteContent = {
     label: "Identity",
     loading: {
       title: "Loading identity…",
-      description: "Fetching your profile from the shared Some1sJourney universe.",
+      description: "Loading your profile from Some1sJourney.",
     },
     unconfigured: {
-      title: "Backend not connected",
+      title: "Profiles unavailable",
       description:
-        "Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (same project as the Expo app) to load real profiles.",
+        "Sign-in profiles are not available on this site yet. You can still open the journey in your browser.",
       downloadLabel: "Open the web app",
     },
     empty: {
-      title: "Sign in or enter a Journey ID",
+      title: "Sign in or look up a profile",
       description:
-        "Use the same Supabase account as the Expo app, or enter a user's UUID to view their public identity.",
-      inputLabel: "User ID (UUID)",
+        "Use the same account you use in the journey app, or enter a public profile ID to view someone's identity.",
+      inputLabel: "Profile ID",
       inputPlaceholder: "e.g. 550e8400-e29b-41d4-a716-446655440000",
       submitLabel: "View Profile",
       divider: "Or look up by ID",
     },
     auth: {
-      title: "Unified account",
+      title: "One account",
       description:
-        "Sign in or create an account — the same email and password work on the website and in the Expo app.",
+        "Sign in or create an account — the same email and password work on this website and in the journey app at /app.",
       firstTimeAppHint:
-        "After creating your account here, open the app and sign in with the same credentials for the first time.",
+        "After creating your account here, open /app and sign in with the same credentials for the first time.",
       signInTab: "Sign in",
       signUpTab: "Sign up",
       emailLabel: "Email",
@@ -1075,7 +1092,7 @@ export const enContent: SiteContent = {
       genericError: "Authentication failed. Try again.",
       fixErrors: "Fix the errors before continuing.",
       loading: "Working…",
-      unconfigured: "Supabase is not configured on this site yet.",
+      unconfigured: "Sign-in is not available on this site yet.",
       passwordRules: {
         length: "At least 8 characters",
         letter: "At least one letter",

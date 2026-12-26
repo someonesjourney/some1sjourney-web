@@ -42,7 +42,8 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      afterFiles: [
       // Exact radio asset rewrites; no dynamic upstream URLs.
       {"source":"/journey-fm-media/yellow-chair.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080759/JourneyFM_0700_The_Yellow_Chair_ee91zf.mp3"},
       {"source":"/journey-fm-media/between-signals.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080724/FM_D01_00_bfijar.mp3"},
@@ -57,7 +58,8 @@ const nextConfig: NextConfig = {
         source: "/app/:path*",
         destination: "/app/index.html",
       },
-    ];
+    ],
+    };
   },
 };
 

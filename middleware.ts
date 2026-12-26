@@ -13,6 +13,7 @@ export async function middleware(request: NextRequest) {
     pathname === "/app" ||
     pathname.startsWith("/app/") ||
     pathname === "/sitemap.xml" ||
+    pathname === "/robots.txt" ||
     pathname.includes(".")
   ) {
     return updateSession(request);
