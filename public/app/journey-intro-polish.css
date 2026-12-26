@@ -19,10 +19,11 @@
 #journey-intro-dots [role="button"] {
   position: relative !important;
   box-sizing: border-box !important;
-  width: 8px !important;
+  /* Do not !important width — RN sets width:28 on the active dot inline */
+  width: 8px;
   height: 8px !important;
-  min-width: 8px !important;
-  max-width: 32px !important;
+  min-width: 8px;
+  max-width: 28px;
   min-height: 8px !important;
   padding: 0 !important;
   margin: 0 !important;
@@ -39,8 +40,17 @@
   inset: -20px;
 }
 
+#journey-intro-dots [role="button"].journey-intro-dot-active {
+  width: 28px !important;
+  min-width: 28px !important;
+}
+
 #journey-intro-dots [role="button"]:active {
   transform: scale(0.92);
+}
+
+html:has(#journey-intro-dots) {
+  overscroll-behavior-x: none;
 }
 
 /* Thin top progress bar (complements play ring; stays subtle) */

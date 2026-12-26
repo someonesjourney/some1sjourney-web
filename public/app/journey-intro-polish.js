@@ -90,6 +90,12 @@
     function tick() {
       syncRing(frame, play);
       var step = activeDotIndex(dots);
+      if (dots) {
+        var dotBtns = dots.querySelectorAll('[role="button"]');
+        for (var di = 0; di < dotBtns.length; di++) {
+          dotBtns[di].classList.toggle("journey-intro-dot-active", di === step);
+        }
+      }
       if (step !== lastStep) {
         pulseSlideMotion(frame, lastStep, step);
         lastStep = step;
