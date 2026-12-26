@@ -8,6 +8,7 @@ export const arContent: SiteContent = {
     tagline: "لكلّ إنسانٍ رحلة",
     subtitle: "اكتشف هويتك. انضم إلى قبيلتك. تطوَّر نحو مستقبلك.",
     footerTagline: "عالمٌ حيّ من الهوية والذاكرة وتطوّر الإنسان.",
+    rightsReserved: "جميع الحقوق محفوظة.",
   },
 
   worldState: {

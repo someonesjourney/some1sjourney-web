@@ -8,6 +8,7 @@ export const enContent: SiteContent = {
     tagline: "Every Person Has A Journey",
     subtitle: "Discover your identity. Join your tribe. Evolve your future.",
     footerTagline: "A living universe of identity, memory, and human evolution.",
+    rightsReserved: "All rights reserved.",
   },
 
   worldState: {

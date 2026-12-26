@@ -59,9 +59,12 @@ export function CTAButton({
       ? "bg-gold text-background hover:bg-gold-light"
       : "border border-border text-foreground hover:border-border-gold hover:text-gold";
 
+  const prefetch = href === "/app" || href.startsWith("/app/") ? false : undefined;
+
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition ${classes}`}
     >
       {children}

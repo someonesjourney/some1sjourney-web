@@ -77,6 +77,7 @@ export function DownloadContent({ locale }: { locale: Locale }) {
         </CTAButton>
         <Link
           href={secondaryCta.href}
+          prefetch={secondaryCta.href === "/app" || secondaryCta.href.startsWith("/app/") ? false : undefined}
           className="text-sm text-muted hover:text-foreground"
         >
           {secondaryCta.label}

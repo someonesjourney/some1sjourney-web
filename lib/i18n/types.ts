@@ -70,6 +70,7 @@ export type SiteContent = {
     tagline: string;
     subtitle: string;
     footerTagline: string;
+    rightsReserved: string;
   };
   worldState: {
     currentSeason: {
