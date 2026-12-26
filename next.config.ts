@@ -43,12 +43,6 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: [
-        {
-          source: "/app/manifest.json",
-          destination: "/app/manifest.json",
-        },
-      ],
       afterFiles: [
       // Exact radio asset rewrites; no dynamic upstream URLs.
       {"source":"/journey-fm-media/yellow-chair.mp3","destination":"https://res.cloudinary.com/dooth0ops/video/upload/v1798080759/JourneyFM_0700_The_Yellow_Chair_ee91zf.mp3"},
@@ -61,7 +55,8 @@ const nextConfig: NextConfig = {
         destination: "/app/index.html",
       },
       {
-        source: "/app/:path*",
+        source:
+          "/app/:path((?!manifest\\.json$|favicon\\.ico$|journey-fm\\.js$|_expo/).*)",
         destination: "/app/index.html",
       },
     ],

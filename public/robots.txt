@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://some1sjourney.com/sitemap.xml
