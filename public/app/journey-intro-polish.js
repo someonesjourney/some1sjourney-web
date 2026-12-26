@@ -111,9 +111,25 @@
     };
   }
 
+  function locateFrame() {
+    var frame = document.querySelector('[data-testid="journey-intro-frame"]');
+    if (frame) return frame;
+    var anchor =
+      document.getElementById("journey-intro-nav") ||
+      document.getElementById("journey-intro-dots") ||
+      document.getElementById("journey-intro-cta");
+    if (!anchor) return null;
+    var node = anchor;
+    for (var i = 0; i < 12 && node.parentElement; i++) {
+      node = node.parentElement;
+      if (node.getAttribute && node.getAttribute("data-testid")) return node;
+    }
+    return anchor.closest ? anchor.closest("#root > div") : null;
+  }
+
   function scan() {
     applyDir();
-    var frame = document.querySelector('[data-testid="journey-intro-frame"]');
+    var frame = locateFrame();
     if (frame) wireFrame(frame);
   }
 
