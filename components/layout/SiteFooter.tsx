@@ -96,9 +96,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-8 text-sm text-muted-dark md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {brand.name}. {brand.rightsReserved}
-          </p>
+          <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
           <p>{brand.footerTagline}</p>
         </div>
       </div>

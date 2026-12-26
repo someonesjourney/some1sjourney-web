@@ -9,7 +9,6 @@ export function TermsContent({ locale }: { locale: Locale }) {
       title={page.title}
       description={page.description}
       updatedAt={page.updatedAt}
-      locale={locale}
     >
       {page.sections.map((section) => (
         <div key={section.title}>
