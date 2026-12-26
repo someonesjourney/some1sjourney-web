@@ -5,9 +5,12 @@ export function localizeHref(locale: Locale, href: string): string {
   if (
     href.startsWith("mailto:") ||
     href.startsWith("http") ||
-    href.startsWith("exp://") ||
-    href.startsWith("/app")
+    href.startsWith("exp://")
   ) {
+    return href;
+  }
+
+  if (href.startsWith("/app")) {
     if (locale === "ar" && !href.includes("lang=")) {
       return href.includes("?") ? `${href}&lang=ar` : `${href}?lang=ar`;
     }

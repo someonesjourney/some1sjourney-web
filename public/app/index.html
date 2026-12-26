@@ -23,14 +23,20 @@
     <script>
       (function () {
         try {
-          if (localStorage.getItem("language")) return;
-          var lang = null;
           var params = new URLSearchParams(location.search);
           var hinted = params.get("lang");
-          if (hinted === "ar" || hinted === "en") lang = hinted;
-          else if (document.referrer && /\/ar(\/|$|\?)/.test(document.referrer)) lang = "ar";
-          else if ((navigator.language || "").toLowerCase().startsWith("ar")) lang = "ar";
-          if (lang) localStorage.setItem("language", lang);
+          if (hinted === "ar" || hinted === "en") {
+            localStorage.setItem("language", hinted);
+            return;
+          }
+          if (document.referrer && /\/ar(\/|$|\?)/.test(document.referrer)) {
+            localStorage.setItem("language", "ar");
+            return;
+          }
+          if (localStorage.getItem("language")) return;
+          if ((navigator.language || "").toLowerCase().startsWith("ar")) {
+            localStorage.setItem("language", "ar");
+          }
         } catch (e) {}
       })();
     </script>
@@ -55,7 +61,7 @@
     <style id="journey-mobile-tap-targets">
       @media (pointer: coarse) {
         #root div[role="button"][aria-label*="Slide"],
-        #root div[role="button"][aria-label*="شرائحة"] {
+        #root div[role="button"][aria-label*="شر"] {
           min-width: 44px !important;
           min-height: 44px !important;
           box-sizing: border-box !important;
