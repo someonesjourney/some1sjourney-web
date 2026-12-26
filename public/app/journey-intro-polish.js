@@ -204,6 +204,13 @@
     });
   }
 
+  function stopRoutePoll() {
+    if (routePoll) {
+      window.clearInterval(routePoll);
+      routePoll = null;
+    }
+  }
+
   function teardownIntroPolish() {
     removeMobileNav();
     document.body.classList.remove("journey-intro-active");
@@ -213,6 +220,9 @@
     }
     wiredFrame = null;
     stopRootWatcher();
+    if (!shouldWatchForIntro()) {
+      stopRoutePoll();
+    }
   }
 
   function stopRootWatcher() {
@@ -296,9 +306,19 @@
       }
     }
 
-    tick();
-    var iv = setInterval(tick, 80);
-    var mo = new MutationObserver(tick);
+    var tickRaf = 0;
+    var iv = 0;
+    function scheduleTick() {
+      if (tickRaf) return;
+      tickRaf = window.requestAnimationFrame(function () {
+        tickRaf = 0;
+        tick();
+      });
+    }
+
+    scheduleTick();
+    iv = window.setInterval(scheduleTick, 280);
+    var mo = new MutationObserver(scheduleTick);
     mo.observe(frame, {
       subtree: true,
       attributes: true,
@@ -306,7 +326,8 @@
     });
 
     frame.__journeyIntroCleanup = function () {
-      clearInterval(iv);
+      window.clearInterval(iv);
+      if (tickRaf) window.cancelAnimationFrame(tickRaf);
       mo.disconnect();
     };
   }
@@ -348,8 +369,11 @@
       if (shouldWatchForIntro()) {
         startRootWatcher();
         scan();
+      } else {
+        teardownIntroPolish();
+        stopRoutePoll();
       }
-    }, 400);
+    }, 1500);
   }
 
   if (document.readyState === "loading") {
