@@ -57,7 +57,8 @@
   padding: 12px 0 6px !important;
 }
 
-#journey-intro-nav [role="button"] {
+#journey-intro-nav [role="button"],
+#journey-intro-nav > div {
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
