@@ -5,6 +5,10 @@
     typeof matchMedia !== "undefined" &&
     matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var rootObs = null;
+  var wiredFrame = null;
+  var routePoll = null;
+
   function lang() {
     try {
       return localStorage.getItem("language") || "en";
@@ -13,10 +17,29 @@
     }
   }
 
-  function applyDir() {
+  function isIntroRoute() {
+    var path = location.pathname || "";
+    return path.indexOf("/intro") !== -1;
+  }
+
+  function introPendingForGuest() {
+    try {
+      return localStorage.getItem("intro_done") !== "true";
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function shouldWatchForIntro() {
+    if (document.getElementById("journey-intro-dots")) return true;
+    if (isIntroRoute()) return true;
+    return introPendingForGuest();
+  }
+
+  function applyIntroDir(frame) {
+    if (!frame) return;
     var ar = lang() === "ar";
-    document.documentElement.setAttribute("dir", ar ? "rtl" : "ltr");
-    document.documentElement.setAttribute("lang", ar ? "ar" : "en");
+    frame.setAttribute("dir", ar ? "rtl" : "ltr");
   }
 
   function vibrate() {
@@ -84,11 +107,15 @@
     }
   }
 
+  function removeMobileNav() {
+    var stale = document.getElementById("journey-intro-nav-mobile");
+    if (stale) stale.remove();
+  }
+
   function ensureMobileNav(dots) {
     var mq = typeof matchMedia !== "undefined" && matchMedia("(min-width: 820px)");
     if (mq && mq.matches) {
-      var stale = document.getElementById("journey-intro-nav-mobile");
-      if (stale) stale.remove();
+      removeMobileNav();
       return null;
     }
     if (!dots) return null;
@@ -99,6 +126,7 @@
     var wrap = document.createElement("div");
     wrap.id = "journey-intro-nav-mobile";
     wrap.setAttribute("role", "toolbar");
+    wrap.setAttribute("dir", ar ? "rtl" : "ltr");
     wrap.setAttribute("aria-label", ar ? "تحكم الشرائح" : "Slide controls");
 
     function mkBtn(cls, label, glyph, onClick) {
@@ -154,7 +182,11 @@
 
     if (mq && mq.addEventListener) {
       mq.addEventListener("change", function () {
-        ensureMobileNav(dots);
+        if (document.getElementById("journey-intro-dots")) {
+          ensureMobileNav(dots);
+        } else {
+          removeMobileNav();
+        }
       });
     }
     return wrap;
@@ -172,10 +204,50 @@
     });
   }
 
+  function teardownIntroPolish() {
+    removeMobileNav();
+    document.body.classList.remove("journey-intro-active");
+    if (wiredFrame && wiredFrame.__journeyIntroCleanup) {
+      wiredFrame.__journeyIntroCleanup();
+      wiredFrame.__journeyIntroPolish = false;
+    }
+    wiredFrame = null;
+    stopRootWatcher();
+  }
+
+  function stopRootWatcher() {
+    if (rootObs) {
+      rootObs.disconnect();
+      rootObs = null;
+    }
+  }
+
+  function onRootMutation() {
+    if (document.getElementById("journey-intro-dots")) {
+      scan();
+      return;
+    }
+    if (wiredFrame || document.getElementById("journey-intro-nav-mobile")) {
+      teardownIntroPolish();
+    }
+  }
+
+  function startRootWatcher() {
+    if (rootObs || !shouldWatchForIntro()) return;
+    var root = document.getElementById("root");
+    if (!root) return;
+    rootObs = new MutationObserver(onRootMutation);
+    rootObs.observe(root, { childList: true, subtree: true });
+  }
+
   function wireFrame(frame) {
     if (frame.__journeyIntroPolish) return;
+    if (!frame.querySelector("#journey-intro-dots")) return;
+
     frame.__journeyIntroPolish = true;
-    applyDir();
+    wiredFrame = frame;
+    document.body.classList.add("journey-intro-active");
+    applyIntroDir(frame);
 
     var dots = frame.querySelector("#journey-intro-dots");
     ensureMobileNav(dots);
@@ -198,6 +270,10 @@
     }
 
     function tick() {
+      if (!document.getElementById("journey-intro-dots")) {
+        teardownIntroPolish();
+        return;
+      }
       var play = resolvePlay();
       syncRing(frame, play);
       var step = activeDotIndex(dots);
@@ -238,10 +314,7 @@
   function locateFrame() {
     var frame = document.querySelector('[data-testid="journey-intro-frame"]');
     if (frame) return frame;
-    var anchor =
-      document.getElementById("journey-intro-nav") ||
-      document.getElementById("journey-intro-dots") ||
-      document.getElementById("journey-intro-cta");
+    var anchor = document.getElementById("journey-intro-dots");
     if (!anchor) return null;
     var node = anchor;
     for (var i = 0; i < 12 && node.parentElement; i++) {
@@ -252,17 +325,36 @@
   }
 
   function scan() {
-    applyDir();
+    if (!document.getElementById("journey-intro-dots")) return;
     var frame = locateFrame();
     if (frame) wireFrame(frame);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scan);
-  } else {
+  function boot() {
     scan();
+    if (shouldWatchForIntro()) {
+      startRootWatcher();
+      window.setTimeout(function () {
+        if (!document.getElementById("journey-intro-dots") && !isIntroRoute()) {
+          stopRootWatcher();
+        }
+      }, 8000);
+    }
+
+    var lastPath = location.pathname;
+    routePoll = window.setInterval(function () {
+      if (location.pathname === lastPath) return;
+      lastPath = location.pathname;
+      if (shouldWatchForIntro()) {
+        startRootWatcher();
+        scan();
+      }
+    }, 400);
   }
 
-  var rootObs = new MutationObserver(scan);
-  rootObs.observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
