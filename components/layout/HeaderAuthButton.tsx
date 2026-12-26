@@ -65,7 +65,7 @@ export function HeaderAuthButton({
   if (user?.id) {
     return (
       <div className={shellClass}>
-        <Link href="/app" prefetch={false} onClick={onNavigate} className={enterWorldClass}>
+        <Link href="/app" onClick={onNavigate} className={enterWorldClass}>
           {copy.enterWorldShort}
         </Link>
         <Link

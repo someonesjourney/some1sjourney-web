@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTAButton, ContentPageLayout } from "@/components/ui/ContentPageLayout";
+import { QRAccessPanel } from "@/components/ui/QRAccessPanel";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getCta, getSiteContent, getStoreUrl, type Locale } from "@/lib/i18n";
 
@@ -53,6 +54,12 @@ export function DownloadContent({ locale }: { locale: Locale }) {
       </div>
 
       <ScrollReveal delay={0.2}>
+        <div className="mt-12">
+          <QRAccessPanel />
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal delay={0.25}>
         <div className="mt-12 rounded-2xl border border-dashed border-border bg-surface/20 p-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-dark">
             {page.nativeStores.label}
@@ -77,7 +84,6 @@ export function DownloadContent({ locale }: { locale: Locale }) {
         </CTAButton>
         <Link
           href={secondaryCta.href}
-          prefetch={secondaryCta.href === "/app" || secondaryCta.href.startsWith("/app/") ? false : undefined}
           className="text-sm text-muted hover:text-foreground"
         >
           {secondaryCta.label}

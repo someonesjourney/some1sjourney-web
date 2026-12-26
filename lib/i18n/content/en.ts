@@ -8,7 +8,6 @@ export const enContent: SiteContent = {
     tagline: "Every Person Has A Journey",
     subtitle: "Discover your identity. Join your tribe. Evolve your future.",
     footerTagline: "A living universe of identity, memory, and human evolution.",
-    rightsReserved: "All rights reserved.",
   },
 
   worldState: {
@@ -37,7 +36,7 @@ export const enContent: SiteContent = {
     expoGoAndroidUrl:
       "https://play.google.com/store/apps/details?id=host.exp.exponent",
     expoGoUrl: EXPO_GO_URL,
-    qrAlt: "Open Some1sJourney in your browser",
+    qrAlt: "Scan to open Some1sJourney in Expo Go",
   },
 
   routes: {
@@ -70,7 +69,7 @@ export const enContent: SiteContent = {
       label: "Explore Path of Becoming",
       href: "/path-of-becoming",
     },
-    openInExpoGo: { label: "Open the web app", href: "/app" },
+    openInExpoGo: { label: "Open in Expo Go", href: EXPO_GO_URL || "/download" },
     fullInstructions: { label: "Full instructions", href: "/download" },
     troubleshooting: { label: "Troubleshooting", href: "/support" },
     learnHowItWorks: { label: "Learn how it works →", href: "/how-it-works" },
@@ -159,7 +158,7 @@ export const enContent: SiteContent = {
       download: {
         title: "Enter Your Journey",
         description:
-          "Open Some1sJourney in your browser and begin your journey.",
+          "Install Expo Go, scan the QR code, and begin your journey in Some1sJourney.",
       },
       privacy: {
         title: "Privacy Policy",
@@ -437,9 +436,9 @@ export const enContent: SiteContent = {
 
   qrPanel: {
     label: "Early Access",
-    title: "Open the web app",
+    title: "Scan to enter the world",
     description:
-      "Open the web app in your browser to begin your journey in Some1sJourney.",
+      "Install Expo Go on your phone, then scan this code to begin your journey in Some1sJourney.",
     primaryCta: "openInExpoGo" as const,
     secondaryCta: "fullInstructions" as const,
   },
@@ -602,7 +601,7 @@ export const enContent: SiteContent = {
     cta: {
       title: "Play inside the app",
       description:
-        "Game Hub, Combat Area, and every lane above open from the Games tab after you enter the web app in your browser.",
+        "Game Hub, Combat Area, and every lane above open from the Games tab after you enter through Expo Go.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "exploreCombat" as const,
     },
@@ -843,7 +842,7 @@ export const enContent: SiteContent = {
     cta: {
       title: "Ready to fight in the app?",
       description:
-        "Combat lives inside the Some1sJourney web app today. Open it in your browser, equip your Rare card, and enter Combat Area from the Games tab.",
+        "Combat lives inside the Some1sJourney app today. Enter through Expo Go, equip your Rare card, and open Combat Area from the Games tab.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "learnHowItWorks" as const,
     },
@@ -855,16 +854,20 @@ export const enContent: SiteContent = {
     label: "Early Access",
     title: "Enter Your Journey",
     description:
-      "Your journey begins in the browser. Open the web app, sign in, and step into the world.",
+      "Your journey begins in the app. Install Expo Go, scan the code, and step into the world.",
     steps: [
       {
-        title: "Open the web app",
-        description: "Play Some1sJourney in your browser on mobile or desktop. No install is required.",
+        title: "Install Expo Go",
+        description: "Download Expo Go on your iPhone or Android device.",
+        storeLinks: [
+          { label: "App Store", key: "ios" as const },
+          { label: "Google Play", key: "android" as const },
+        ],
       },
       {
-        title: "Sign in",
+        title: "Scan the QR Code",
         description:
-          "Create an account or sign in when prompted, then continue with the same identity.",
+          "Open Expo Go and scan the code below to launch Some1sJourney.",
       },
       {
         title: "Start Your Journey",
@@ -875,11 +878,11 @@ export const enContent: SiteContent = {
     nativeStores: {
       label: "Coming Soon",
       description:
-        "Native App Store and Google Play downloads will appear here when they are available. For now, play in your browser.",
+        "Native App Store and Google Play downloads will appear here when Some1sJourney launches outside early access.",
       placeholders: ["App Store", "Google Play"],
     },
-    primaryCta: "enterJourney" as const,
-    secondaryCta: "troubleshooting" as const,
+    primaryCta: "troubleshooting" as const,
+    secondaryCta: "learnHowItWorks" as const,
   },
 
   privacy: {
@@ -920,13 +923,6 @@ export const enContent: SiteContent = {
         ],
       },
       {
-        title: "Children",
-        paragraphs: [
-          "We do not knowingly collect personal data from children under 14.",
-          "A parent or legal guardian can contact support to ask us to delete a minor's data.",
-        ],
-      },
-      {
         title: "Your control",
         paragraphs: ["This is your identity. You remain in control of it."],
         list: [
@@ -957,16 +953,6 @@ export const enContent: SiteContent = {
           "You are responsible for your account and activity",
           "You will not attempt to harm, disrupt, or exploit the world or its members",
           "You will engage with others in good faith",
-        ],
-      },
-      {
-        title: "Age and eligibility",
-        paragraphs: [
-          "You can play Some1sJourney from age 14.",
-        ],
-        list: [
-          "If you are under 18, purchases need a parent or legal guardian's consent. This includes in-game items, coins, and packages.",
-          "Wallets, NFT ownership, and NFT trading are only for users aged 18 or older.",
         ],
       },
       {
@@ -1035,7 +1021,7 @@ export const enContent: SiteContent = {
       {
         title: "Early access support",
         description:
-          "Play in your browser. Open the web app from the download page, sign in, and your journey will continue there.",
+          "Early access runs through Expo Go. Install the app, scan the QR code on our download page, and your journey will open directly.",
         linkKey: "goToDownload" as const,
       },
     ],
@@ -1049,24 +1035,24 @@ export const enContent: SiteContent = {
       description: "Fetching your profile from the shared Some1sJourney universe.",
     },
     unconfigured: {
-      title: "Profiles unavailable",
+      title: "Backend not connected",
       description:
-        "Profiles are not available on this site right now. Please try again later.",
+        "Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (same project as the Expo app) to load real profiles.",
       downloadLabel: "Open the web app",
     },
     empty: {
       title: "Sign in or enter a Journey ID",
       description:
-        "Use the same account as the web app, or enter a Journey ID to view someone's public identity.",
-      inputLabel: "Journey ID",
-      inputPlaceholder: "Paste a Journey ID",
+        "Use the same Supabase account as the Expo app, or enter a user's UUID to view their public identity.",
+      inputLabel: "User ID (UUID)",
+      inputPlaceholder: "e.g. 550e8400-e29b-41d4-a716-446655440000",
       submitLabel: "View Profile",
       divider: "Or look up by ID",
     },
     auth: {
       title: "Unified account",
       description:
-        "Sign in or create an account — the same email and password work on the website and in the web app.",
+        "Sign in or create an account — the same email and password work on the website and in the Expo app.",
       firstTimeAppHint:
         "After creating your account here, open the app and sign in with the same credentials for the first time.",
       signInTab: "Sign in",
@@ -1089,7 +1075,7 @@ export const enContent: SiteContent = {
       genericError: "Authentication failed. Try again.",
       fixErrors: "Fix the errors before continuing.",
       loading: "Working…",
-      unconfigured: "Sign-in is not available on this site right now.",
+      unconfigured: "Supabase is not configured on this site yet.",
       passwordRules: {
         length: "At least 8 characters",
         letter: "At least one letter",
