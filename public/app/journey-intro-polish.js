@@ -50,11 +50,114 @@
   function activeDotIndex(dots) {
     if (!dots) return -1;
     var buttons = dots.querySelectorAll('[role="button"]');
+    var best = -1;
+    var bestW = 0;
     for (var i = 0; i < buttons.length; i++) {
+      var w = buttons[i].offsetWidth || 0;
       var sw = buttons[i].style.width || "";
       if (sw.indexOf("28") !== -1) return i;
+      if (w > bestW) {
+        bestW = w;
+        best = i;
+      }
     }
-    return -1;
+    return bestW > 12 ? best : -1;
+  }
+
+  function dispatchIntroKey(key, code) {
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: key,
+        code: code || key,
+        bubbles: true,
+        cancelable: true,
+      })
+    );
+  }
+
+  function focusBodyForIntroKeys() {
+    try {
+      document.body.setAttribute("tabindex", "-1");
+      document.body.focus({ preventScroll: true });
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function ensureMobileNav(dots) {
+    var mq = typeof matchMedia !== "undefined" && matchMedia("(min-width: 820px)");
+    if (mq && mq.matches) {
+      var stale = document.getElementById("journey-intro-nav-mobile");
+      if (stale) stale.remove();
+      return null;
+    }
+    if (!dots) return null;
+    var existing = document.getElementById("journey-intro-nav-mobile");
+    if (existing) return existing;
+
+    var ar = lang() === "ar";
+    var wrap = document.createElement("div");
+    wrap.id = "journey-intro-nav-mobile";
+    wrap.setAttribute("role", "toolbar");
+    wrap.setAttribute("aria-label", ar ? "تحكم الشرائح" : "Slide controls");
+
+    function mkBtn(cls, label, glyph, onClick) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "journey-intro-nav-btn " + cls;
+      b.setAttribute("aria-label", label);
+      b.innerHTML =
+        '<span class="journey-intro-nav-glyph" aria-hidden="true">' + glyph + "</span>";
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        vibrate();
+        onClick();
+      });
+      return b;
+    }
+
+    var prevGlyph = ar ? "\u2192" : "\u2190";
+    var nextGlyph = ar ? "\u2190" : "\u2192";
+
+    var prev = mkBtn(
+      "journey-intro-nav-prev",
+      ar ? "\u0627\u0644\u0633\u0627\u0628\u0642" : "Previous slide",
+      prevGlyph,
+      function () {
+        dispatchIntroKey("ArrowLeft", "ArrowLeft");
+      }
+    );
+    var play = mkBtn(
+      "journey-intro-nav-play",
+      ar ? "\u0625\u064a\u0642\u0627\u0641 \u0623\u0648 \u0645\u062a\u0627\u0628\u0639\u0629" : "Pause or play",
+      "\u275a\u275a",
+      function () {
+        focusBodyForIntroKeys();
+        dispatchIntroKey(" ", "Space");
+      }
+    );
+    play.id = "journey-intro-play";
+
+    var next = mkBtn(
+      "journey-intro-nav-next",
+      ar ? "\u0627\u0644\u062a\u0627\u0644\u064a" : "Next slide",
+      nextGlyph,
+      function () {
+        dispatchIntroKey("ArrowRight", "ArrowRight");
+      }
+    );
+
+    wrap.appendChild(prev);
+    wrap.appendChild(play);
+    wrap.appendChild(next);
+    document.body.appendChild(wrap);
+
+    if (mq && mq.addEventListener) {
+      mq.addEventListener("change", function () {
+        ensureMobileNav(dots);
+      });
+    }
+    return wrap;
   }
 
   function pulseSlideMotion(frame, prevStep, nextStep) {
@@ -74,8 +177,8 @@
     frame.__journeyIntroPolish = true;
     applyDir();
 
-    var play = frame.querySelector("#journey-intro-play");
     var dots = frame.querySelector("#journey-intro-dots");
+    ensureMobileNav(dots);
     var lastStep = activeDotIndex(dots);
 
     frame.addEventListener(
@@ -87,13 +190,28 @@
       true
     );
 
+    function resolvePlay() {
+      return (
+        frame.querySelector("#journey-intro-play") ||
+        document.getElementById("journey-intro-play")
+      );
+    }
+
     function tick() {
+      var play = resolvePlay();
       syncRing(frame, play);
       var step = activeDotIndex(dots);
       if (dots) {
         var dotBtns = dots.querySelectorAll('[role="button"]');
         for (var di = 0; di < dotBtns.length; di++) {
           dotBtns[di].classList.toggle("journey-intro-dot-active", di === step);
+        }
+        var mobileNav = document.getElementById("journey-intro-nav-mobile");
+        if (mobileNav) {
+          mobileNav.classList.toggle(
+            "journey-intro-nav-last",
+            step >= 0 && dotBtns.length > 0 && step === dotBtns.length - 1
+          );
         }
       }
       if (step !== lastStep) {
