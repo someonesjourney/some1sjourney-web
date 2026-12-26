@@ -92,7 +92,7 @@ html:has(#journey-intro-dots) {
 }
 
 html[dir="rtl"] #journey-intro-nav-mobile {
-  flex-direction: row-reverse;
+  direction: rtl;
 }
 
 #journey-intro-nav-mobile .journey-intro-nav-btn {
