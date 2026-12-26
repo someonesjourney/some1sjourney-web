@@ -1,0 +1,266 @@
+/* Season 1 journey intro polish — scoped to live intro frame only */
+[data-testid="journey-intro-frame"] {
+  --intro-gold: #f5bb52;
+  --intro-gold-dim: rgba(245, 187, 82, 0.32);
+  --intro-green: #10b981;
+}
+
+/* --- Slide dots (no overlap, animated active pill) --- */
+#journey-intro-dots {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+#journey-intro-dots [role="button"] {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 8px !important;
+  max-width: 32px !important;
+  min-height: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  transition: width 0.35s ease, background-color 0.28s ease, transform 0.2s ease !important;
+}
+
+#journey-intro-dots [role="button"]::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+}
+
+#journey-intro-dots [role="button"]:active {
+  transform: scale(0.92);
+}
+
+/* Thin top progress bar (complements play ring; stays subtle) */
+#journey-intro-progress-track {
+  height: 2px !important;
+  border-radius: 999px !important;
+  margin-top: 12px !important;
+  opacity: 0.85;
+}
+
+/* --- Desktop nav: glass circles + play ring --- */
+#journey-intro-nav {
+  gap: 22px !important;
+  padding: 12px 0 6px !important;
+}
+
+#journey-intro-nav [role="button"] {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 8, 16, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--intro-gold-dim) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  overflow: visible !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #journey-intro-nav [role="button"]:not(#journey-intro-play):hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 187, 82, 0.55) !important;
+  }
+}
+
+#journey-intro-nav [role="button"]:active {
+  transform: scale(0.94) !important;
+  box-shadow: 0 0 0 2px rgba(245, 187, 82, 0.28), 0 8px 24px rgba(245, 187, 82, 0.12) !important;
+}
+
+#journey-intro-play {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative !important;
+}
+
+#journey-intro-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    var(--intro-green) calc(var(--ring-progress, 0) * 1%),
+    rgba(245, 187, 82, 0.22) 0
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#journey-intro-play::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgba(10, 8, 16, 0.88);
+  border: 1px solid var(--intro-gold-dim);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#journey-intro-play > * {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+#journey-intro-play.is-paused > * {
+  transform: scale(1.05);
+}
+
+/* --- CTA: deeper gold + shine --- */
+#journey-intro-cta {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 32px rgba(166, 124, 26, 0.42) !important;
+}
+
+#journey-intro-cta::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 48%,
+    transparent 100%
+  );
+  transform: skewX(-12deg);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+  animation: journeyIntroCtaShine 4.5s ease-in-out infinite;
+}
+
+#journey-intro-cta > div {
+  background-image: linear-gradient(
+    135deg,
+    #f7e09a 0%,
+    #e8c45e 22%,
+    #c8942a 58%,
+    #9a7018 100%
+  ) !important;
+}
+
+#journey-intro-cta span,
+#journey-intro-cta [dir="auto"] {
+  font-weight: 900 !important;
+  letter-spacing: 0.02em;
+}
+
+html[dir="rtl"] #journey-intro-cta > div {
+  flex-direction: row-reverse !important;
+}
+
+/* --- Slide enter motion --- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes journeyIntroCardIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes journeyIntroCopyUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes journeyIntroCtaShine {
+    0%,
+    72%,
+    100% {
+      transform: translateX(-120%) skewX(-12deg);
+      opacity: 0;
+    }
+    78% {
+      opacity: 0.55;
+    }
+    88% {
+      transform: translateX(240%) skewX(-12deg);
+      opacity: 0;
+    }
+  }
+
+  #journey-intro-card.journey-intro-animate-in {
+    animation: journeyIntroCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #journey-intro-copy.journey-intro-animate-in > * {
+    animation: journeyIntroCopyUp 0.5s ease both;
+  }
+
+  #journey-intro-copy.journey-intro-animate-in > *:nth-child(1) {
+    animation-delay: 0.04s;
+  }
+  #journey-intro-copy.journey-intro-animate-in > *:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  #journey-intro-copy.journey-intro-animate-in > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  #journey-intro-copy.journey-intro-animate-in > *:nth-child(4) {
+    animation-delay: 0.22s;
+  }
+  #journey-intro-copy.journey-intro-animate-in > *:nth-child(5) {
+    animation-delay: 0.28s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #journey-intro-cta::after {
+    animation: none !important;
+    display: none;
+  }
+
+  #journey-intro-dots [role="button"],
+  #journey-intro-nav [role="button"],
+  #journey-intro-play > * {
+    transition: none !important;
+  }
+}
