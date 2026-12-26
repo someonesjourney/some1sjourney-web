@@ -17,10 +17,7 @@ export function getSiteContent(locale: Locale): SiteContent {
 export function getCta(locale: Locale, key: CtaKey) {
   const content = getSiteContent(locale);
   const cta = content.ctas[key];
-  const href =
-    key === "openInExpoGo" && EXPO_GO_URL
-      ? EXPO_GO_URL
-      : localizeHref(locale, cta.href);
+  const href = localizeHref(locale, cta.href);
 
   return { label: cta.label, href };
 }

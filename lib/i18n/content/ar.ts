@@ -436,7 +436,7 @@ export const arContent: SiteContent = {
 
   qrPanel: {
     label: "الوصول المبكر",
-    title: "امسح للدخول إلى العالم",
+    title: "افتح تطبيق الويب",
     description:
       "افتح تطبيق الويب في المتصفح لبدء رحلتك في Some1sJourney.",
     primaryCta: "openInExpoGo",
@@ -878,8 +878,8 @@ export const arContent: SiteContent = {
         "ستظهر هنا روابط التحميل من App Store وGoogle Play عندما تتوفر. الآن العب في المتصفح.",
       placeholders: ["App Store", "Google Play"],
     },
-    primaryCta: "troubleshooting",
-    secondaryCta: "learnHowItWorks",
+    primaryCta: "enterJourney",
+    secondaryCta: "troubleshooting",
   },
 
   privacy: {

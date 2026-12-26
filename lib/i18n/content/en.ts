@@ -436,7 +436,7 @@ export const enContent: SiteContent = {
 
   qrPanel: {
     label: "Early Access",
-    title: "Scan to enter the world",
+    title: "Open the web app",
     description:
       "Open the web app in your browser to begin your journey in Some1sJourney.",
     primaryCta: "openInExpoGo" as const,
@@ -877,8 +877,8 @@ export const enContent: SiteContent = {
         "Native App Store and Google Play downloads will appear here when they are available. For now, play in your browser.",
       placeholders: ["App Store", "Google Play"],
     },
-    primaryCta: "troubleshooting" as const,
-    secondaryCta: "learnHowItWorks" as const,
+    primaryCta: "enterJourney" as const,
+    secondaryCta: "troubleshooting" as const,
   },
 
   privacy: {
