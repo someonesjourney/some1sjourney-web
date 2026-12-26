@@ -55,8 +55,7 @@ const nextConfig: NextConfig = {
         destination: "/app/index.html",
       },
       {
-        source:
-          "/app/:path((?!manifest\\.json$|favicon\\.ico$|journey-fm\\.js$|_expo/).*)",
+        source: "/app/:path*",
         destination: "/app/index.html",
       },
     ],
