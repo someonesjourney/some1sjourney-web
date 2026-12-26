@@ -40,9 +40,18 @@
   inset: -20px;
 }
 
+/* Only the current slide is highlighted; bundle also marks s<o with gold (#D4AF37) */
+#journey-intro-dots [role="button"]:not(.journey-intro-dot-active) {
+  width: 8px !important;
+  min-width: 8px !important;
+  max-width: 8px !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
 #journey-intro-dots [role="button"].journey-intro-dot-active {
   width: 28px !important;
   min-width: 28px !important;
+  max-width: 28px !important;
 }
 
 #journey-intro-dots [role="button"]:active {
@@ -67,8 +76,76 @@ html:has(#journey-intro-dots) {
   padding: 12px 0 6px !important;
 }
 
+#journey-intro-nav-mobile {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 16px;
+  pointer-events: none;
+}
+
+html[dir="rtl"] #journey-intro-nav-mobile {
+  flex-direction: row-reverse;
+}
+
+#journey-intro-nav-mobile .journey-intro-nav-btn {
+  pointer-events: auto;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 8, 16, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--intro-gold-dim) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #f0ebe3 !important;
+  padding: 0 !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#journey-intro-nav-mobile .journey-intro-nav-glyph {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+#journey-intro-nav-mobile .journey-intro-nav-play .journey-intro-nav-glyph {
+  font-size: 15px;
+  letter-spacing: -2px;
+  color: #f5bb52;
+}
+
+#journey-intro-nav-mobile.journey-intro-nav-last {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 820px) {
+  #journey-intro-nav-mobile {
+    display: none !important;
+  }
+}
+
+/* Extra bottom room on mobile so chips/text are not covered */
+html:has(#journey-intro-nav-mobile) #root {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
 #journey-intro-nav [role="button"],
-#journey-intro-nav > div {
+#journey-intro-nav > div,
+#journey-intro-nav-mobile .journey-intro-nav-btn {
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
@@ -98,7 +175,8 @@ html:has(#journey-intro-dots) {
   box-shadow: 0 0 0 2px rgba(245, 187, 82, 0.28), 0 8px 24px rgba(245, 187, 82, 0.12) !important;
 }
 
-#journey-intro-play {
+#journey-intro-play,
+#journey-intro-nav-mobile .journey-intro-nav-btn.journey-intro-nav-play {
   width: 56px !important;
   height: 56px !important;
   min-width: 56px !important;
@@ -109,7 +187,8 @@ html:has(#journey-intro-dots) {
   position: relative !important;
 }
 
-#journey-intro-play::before {
+#journey-intro-play::before,
+#journey-intro-nav-mobile .journey-intro-nav-btn.journey-intro-nav-play::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -127,7 +206,8 @@ html:has(#journey-intro-dots) {
   transition: opacity 0.2s ease;
 }
 
-#journey-intro-play::after {
+#journey-intro-play::after,
+#journey-intro-nav-mobile .journey-intro-nav-btn.journey-intro-nav-play::after {
   content: "";
   position: absolute;
   inset: 5px;
