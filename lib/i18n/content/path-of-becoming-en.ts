@@ -151,7 +151,7 @@ export const pathOfBecomingEn: SiteContent["pathOfBecoming"] = {
       { number: 4, title: "Instinct of Light", theme: "Help, gain, and moral pressure" },
       { number: 5, title: "Beneath The Trees", theme: "Silence, missing pieces, learning" },
       { number: 6, title: "Locks & Doors", theme: "Secrets, guardians, and thresholds" },
-      { number: 7, title: "Sharks & Pearls", theme: "Wagers, deals, and what you trade" },
+      { number: 7, title: "Sharks & Pearls", theme: "Deals, bargains, and what you trade" },
       { number: 8, title: "Apples & Arrows", theme: "Memory, repetition, familiar faces" },
       { number: 9, title: "Burning Echoes", theme: "Provocation, rivalry, open conflict" },
       { number: 10, title: "Conflict Cycle", theme: "Patterns that return until faced" },
