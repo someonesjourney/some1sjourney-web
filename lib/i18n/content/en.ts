@@ -36,7 +36,7 @@ export const enContent: SiteContent = {
     expoGoAndroidUrl:
       "https://play.google.com/store/apps/details?id=host.exp.exponent",
     expoGoUrl: EXPO_GO_URL,
-    qrAlt: "Scan to open Some1sJourney in Expo Go",
+    qrAlt: "Open Some1sJourney in your browser",
   },
 
   routes: {
@@ -69,7 +69,7 @@ export const enContent: SiteContent = {
       label: "Explore Path of Becoming",
       href: "/path-of-becoming",
     },
-    openInExpoGo: { label: "Open in Expo Go", href: EXPO_GO_URL || "/download" },
+    openInExpoGo: { label: "Open the web app", href: "/app" },
     fullInstructions: { label: "Full instructions", href: "/download" },
     troubleshooting: { label: "Troubleshooting", href: "/support" },
     learnHowItWorks: { label: "Learn how it works →", href: "/how-it-works" },
@@ -158,7 +158,7 @@ export const enContent: SiteContent = {
       download: {
         title: "Enter Your Journey",
         description:
-          "Install Expo Go, scan the QR code, and begin your journey in Some1sJourney.",
+          "Open Some1sJourney in your browser and begin your journey.",
       },
       privacy: {
         title: "Privacy Policy",
@@ -438,7 +438,7 @@ export const enContent: SiteContent = {
     label: "Early Access",
     title: "Scan to enter the world",
     description:
-      "Install Expo Go on your phone, then scan this code to begin your journey in Some1sJourney.",
+      "Open the web app in your browser to begin your journey in Some1sJourney.",
     primaryCta: "openInExpoGo" as const,
     secondaryCta: "fullInstructions" as const,
   },
@@ -601,7 +601,7 @@ export const enContent: SiteContent = {
     cta: {
       title: "Play inside the app",
       description:
-        "Game Hub, Combat Area, and every lane above open from the Games tab after you enter through Expo Go.",
+        "Game Hub, Combat Area, and every lane above open from the Games tab after you enter the web app in your browser.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "exploreCombat" as const,
     },
@@ -842,7 +842,7 @@ export const enContent: SiteContent = {
     cta: {
       title: "Ready to fight in the app?",
       description:
-        "Combat lives inside the Some1sJourney app today. Enter through Expo Go, equip your Rare card, and open Combat Area from the Games tab.",
+        "Combat lives inside the Some1sJourney web app today. Open it in your browser, equip your Rare card, and enter Combat Area from the Games tab.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "learnHowItWorks" as const,
     },
@@ -854,20 +854,16 @@ export const enContent: SiteContent = {
     label: "Early Access",
     title: "Enter Your Journey",
     description:
-      "Your journey begins in the app. Install Expo Go, scan the code, and step into the world.",
+      "Your journey begins in the browser. Open the web app, sign in, and step into the world.",
     steps: [
       {
-        title: "Install Expo Go",
-        description: "Download Expo Go on your iPhone or Android device.",
-        storeLinks: [
-          { label: "App Store", key: "ios" as const },
-          { label: "Google Play", key: "android" as const },
-        ],
+        title: "Open the web app",
+        description: "Play Some1sJourney in your browser on mobile or desktop. No install is required.",
       },
       {
-        title: "Scan the QR Code",
+        title: "Sign in",
         description:
-          "Open Expo Go and scan the code below to launch Some1sJourney.",
+          "Create an account or sign in when prompted, then continue with the same identity.",
       },
       {
         title: "Start Your Journey",
@@ -878,7 +874,7 @@ export const enContent: SiteContent = {
     nativeStores: {
       label: "Coming Soon",
       description:
-        "Native App Store and Google Play downloads will appear here when Some1sJourney launches outside early access.",
+        "Native App Store and Google Play downloads will appear here when they are available. For now, play in your browser.",
       placeholders: ["App Store", "Google Play"],
     },
     primaryCta: "troubleshooting" as const,
@@ -1021,7 +1017,7 @@ export const enContent: SiteContent = {
       {
         title: "Early access support",
         description:
-          "Early access runs through Expo Go. Install the app, scan the QR code on our download page, and your journey will open directly.",
+          "Play in your browser. Open the web app from the download page, sign in, and your journey will continue there.",
         linkKey: "goToDownload" as const,
       },
     ],
@@ -1035,24 +1031,24 @@ export const enContent: SiteContent = {
       description: "Fetching your profile from the shared Some1sJourney universe.",
     },
     unconfigured: {
-      title: "Backend not connected",
+      title: "Profiles unavailable",
       description:
-        "Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (same project as the Expo app) to load real profiles.",
+        "Profiles are not available on this site right now. Please try again later.",
       downloadLabel: "Open the web app",
     },
     empty: {
       title: "Sign in or enter a Journey ID",
       description:
-        "Use the same Supabase account as the Expo app, or enter a user's UUID to view their public identity.",
-      inputLabel: "User ID (UUID)",
-      inputPlaceholder: "e.g. 550e8400-e29b-41d4-a716-446655440000",
+        "Use the same account as the web app, or enter a Journey ID to view someone's public identity.",
+      inputLabel: "Journey ID",
+      inputPlaceholder: "Paste a Journey ID",
       submitLabel: "View Profile",
       divider: "Or look up by ID",
     },
     auth: {
       title: "Unified account",
       description:
-        "Sign in or create an account — the same email and password work on the website and in the Expo app.",
+        "Sign in or create an account — the same email and password work on the website and in the web app.",
       firstTimeAppHint:
         "After creating your account here, open the app and sign in with the same credentials for the first time.",
       signInTab: "Sign in",
@@ -1075,7 +1071,7 @@ export const enContent: SiteContent = {
       genericError: "Authentication failed. Try again.",
       fixErrors: "Fix the errors before continuing.",
       loading: "Working…",
-      unconfigured: "Supabase is not configured on this site yet.",
+      unconfigured: "Sign-in is not available on this site right now.",
       passwordRules: {
         length: "At least 8 characters",
         letter: "At least one letter",

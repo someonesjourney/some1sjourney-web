@@ -36,7 +36,7 @@ export const arContent: SiteContent = {
     expoGoAndroidUrl:
       "https://play.google.com/store/apps/details?id=host.exp.exponent",
     expoGoUrl: EXPO_GO_URL,
-    qrAlt: "امسح لفتح Some1sJourney في Expo Go",
+    qrAlt: "افتح Some1sJourney في المتصفح",
   },
 
   routes: {
@@ -69,7 +69,7 @@ export const arContent: SiteContent = {
       label: "استكشف مسار التكوّن",
       href: "/path-of-becoming",
     },
-    openInExpoGo: { label: "افتح في Expo Go", href: EXPO_GO_URL || "/download" },
+    openInExpoGo: { label: "افتح تطبيق الويب", href: "/app" },
     fullInstructions: { label: "التعليمات الكاملة", href: "/download" },
     troubleshooting: { label: "حل المشكلات", href: "/support" },
     learnHowItWorks: { label: "← تعرّف على كيفيّة العمل", href: "/how-it-works" },
@@ -158,7 +158,7 @@ export const arContent: SiteContent = {
       download: {
         title: "ادخل إلى رحلتك",
         description:
-          "ثبّت Expo Go، امسح رمز QR، وابدأ رحلتك في Some1sJourney.",
+          "افتح Some1sJourney في المتصفح وابدأ رحلتك.",
       },
       privacy: {
         title: "سياسة الخصوصية",
@@ -438,7 +438,7 @@ export const arContent: SiteContent = {
     label: "الوصول المبكر",
     title: "امسح للدخول إلى العالم",
     description:
-      "ثبّت Expo Go على هاتفك، ثم امسح هذا الرمز لبدء رحلتك في Some1sJourney.",
+      "افتح تطبيق الويب في المتصفح لبدء رحلتك في Some1sJourney.",
     primaryCta: "openInExpoGo",
     secondaryCta: "fullInstructions",
   },
@@ -602,7 +602,7 @@ export const arContent: SiteContent = {
     cta: {
       title: "العب داخل التطبيق",
       description:
-        "مركز الألعاب ومنطقة القتال وكل المسارات أعلاه تفتح من تبويب الألعاب بعد الدخول عبر Expo Go.",
+        "مركز الألعاب ومنطقة القتال وكل المسارات أعلاه تفتح من تبويب الألعاب بعد دخول تطبيق الويب من المتصفح.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "exploreCombat" as const,
     },
@@ -843,7 +843,7 @@ export const arContent: SiteContent = {
     cta: {
       title: "مستعد للقتال في التطبيق؟",
       description:
-        "القتال يعمل اليوم داخل تطبيق Some1sJourney. ادخل عبر Expo Go، جهّز كارتك النادر، وافتح منطقة القتال من تبويب الألعاب.",
+        "القتال يعمل اليوم داخل تطبيق Some1sJourney على الويب. افتحه من المتصفح، جهّز كارتك النادر، وادخل منطقة القتال من تبويب الألعاب.",
       primaryCta: "enterJourney" as const,
       secondaryCta: "learnHowItWorks" as const,
     },
@@ -855,20 +855,16 @@ export const arContent: SiteContent = {
     label: "الوصول المبكر",
     title: "ادخل إلى رحلتك",
     description:
-      "رحلتك تبدأ في التطبيق. ثبّت Expo Go، امسح الرمز، وادخل إلى العالم.",
+      "رحلتك تبدأ في المتصفح. افتح تطبيق الويب، سجّل الدخول، وادخل إلى العالم.",
     steps: [
       {
-        title: "ثبّت Expo Go",
-        description: "حمّل Expo Go على iPhone أو جهاز Android.",
-        storeLinks: [
-          { label: "App Store", key: "ios" },
-          { label: "Google Play", key: "android" },
-        ],
+        title: "افتح تطبيق الويب",
+        description: "العب Some1sJourney في المتصفح من الموبايل أو الكمبيوتر. لا حاجة لتثبيت.",
       },
       {
-        title: "امسح رمز QR",
+        title: "سجّل الدخول",
         description:
-          "افتح Expo Go وامسح الرمز أدناه لتشغيل Some1sJourney.",
+          "أنشئ حسابًا أو سجّل الدخول عندما يُطلب منك، ثم كمّل بنفس هويتك.",
       },
       {
         title: "ابدأ رحلتك",
@@ -879,7 +875,7 @@ export const arContent: SiteContent = {
     nativeStores: {
       label: "قريبًا",
       description:
-        "ستظهر هنا روابط التحميل من App Store وGoogle Play عند إطلاق Some1sJourney خارج الوصول المبكر.",
+        "ستظهر هنا روابط التحميل من App Store وGoogle Play عندما تتوفر. الآن العب في المتصفح.",
       placeholders: ["App Store", "Google Play"],
     },
     primaryCta: "troubleshooting",
@@ -1022,7 +1018,7 @@ export const arContent: SiteContent = {
       {
         title: "دعم الوصول المبكر",
         description:
-          "الوصول المبكر يعمل عبر Expo Go. ثبّت التطبيق، وامسح رمز QR في صفحة التحميل، وستُفتح رحلتك مباشرة.",
+          "العب في المتصفح. افتح تطبيق الويب من صفحة التحميل، سجّل الدخول، وستكمل رحلتك هناك.",
         linkKey: "goToDownload",
       },
     ],
@@ -1036,24 +1032,24 @@ export const arContent: SiteContent = {
       description: "جاري جلب ملفك من عالم Some1sJourney المشترك.",
     },
     unconfigured: {
-      title: "الخادم غير متصل",
+      title: "الملفات الشخصية غير متاحة",
       description:
-        "أضف NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY (نفس مشروع Expo) لتحميل الملفات الحقيقية.",
+        "الملفات الشخصية غير متاحة على هذا الموقع الآن. حاول مرة أخرى لاحقًا.",
       downloadLabel: "افتح التطبيق على الويب",
     },
     empty: {
       title: "سجّل الدخول أو أدخل معرّف الرحلة",
       description:
-        "استخدم نفس حساب Supabase كما في تطبيق Expo، أو أدخل UUID المستخدم لعرض هويته العامة.",
-      inputLabel: "معرّف المستخدم (UUID)",
-      inputPlaceholder: "مثال: 550e8400-e29b-41d4-a716-446655440000",
+        "استخدم نفس حساب تطبيق الويب، أو أدخل معرّف الرحلة لعرض الهوية العامة لصاحبها.",
+      inputLabel: "معرّف الرحلة",
+      inputPlaceholder: "الصق معرّف الرحلة",
       submitLabel: "عرض الملف",
       divider: "أو ابحث بالمعرّف",
     },
     auth: {
       title: "حساب موحّد",
       description:
-        "سجّل الدخول أو أنشئ حسابًا — نفس البريد وكلمة المرور تعمل على الموقع وفي تطبيق Expo.",
+        "سجّل الدخول أو أنشئ حسابًا — نفس البريد وكلمة المرور تعمل على الموقع وفي تطبيق الويب.",
       firstTimeAppHint:
         "بعد إنشاء الحساب هنا، افتح التطبيق وسجّل الدخول بنفس البيانات لأول مرة.",
       signInTab: "تسجيل الدخول",
@@ -1076,7 +1072,7 @@ export const arContent: SiteContent = {
       genericError: "فشلت المصادقة. حاول مرة أخرى.",
       fixErrors: "صحّح الأخطاء قبل المتابعة.",
       loading: "جاري العمل…",
-      unconfigured: "Supabase غير مُعدّ على هذا الموقع بعد.",
+      unconfigured: "تسجيل الدخول غير متاح على هذا الموقع الآن.",
       passwordRules: {
         length: "8 أحرف على الأقل",
         letter: "حرف واحد على الأقل",
